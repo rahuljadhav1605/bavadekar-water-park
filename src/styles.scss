@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+  --blue: #0057a6;
+  --ink: #02325d;
+  --yellow: #ffda32;
+  --edge: 7vw;
+  --top: 84px;
+  --pale: #eafbff;
+  --soft-blue: #c4e4ef;
+  font-family: Inter, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+html { scroll-padding-top: var(--top); }
+body { min-width: 320px; margin: 0; color: var(--ink); font: 500 1rem/1.6 Inter, 'Segoe UI', sans-serif; }
+body:has(dialog[open]) { overflow: hidden; }
+a, button { color: inherit; text-decoration: none; cursor: pointer; font: inherit; font-weight: 700; }
+button { padding: 0; border: 0; background: none; }
+:focus-visible { outline: 3px solid #061639; outline-offset: 3px; box-shadow: 0 0 0 7px #ffdf39; }
+::selection { color: var(--ink); background: var(--yellow); }
+h1, h2, .brand, .grid a { margin: 0; font-family: Fredoka, 'Trebuchet MS', 'Segoe UI', sans-serif; font-weight: 650; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 767px) {
+  :root { --top: 70px; --edge: 6vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
