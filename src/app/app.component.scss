@@ -156,7 +156,7 @@
 .booking-page__heading h1 { color: var(--ink); font-size: clamp(38px, 5vw, 62px); line-height: 1.05; }
 .booking-page__heading > p:last-child { margin: 10px 0 0; color: #557080; }
 .booking-page__heading strong { color: var(--blue); }
-.booking-form-wrap { max-width: 1100px; min-height: 620px; margin: 0 auto; overflow: hidden; border: 1px solid #dbe8ea; border-radius: 14px; background: white; box-shadow: 0 16px 44px #003f6618; }
+.booking-form-wrap { max-width: 1100px; min-height: 620px; scroll-margin-top: calc(var(--top) + 14px); margin: 0 auto; overflow: hidden; border: 1px solid #dbe8ea; border-radius: 14px; background: white; box-shadow: 0 16px 44px #003f6618; }
 .booking-progress { height: 72px; display: grid; grid-template-columns: 34px 1fr 34px auto; align-items: center; gap: 8px; padding: 14px 24px; border-bottom: 1px solid #e5ecee; }
 .booking-progress span { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #b9c9cf; border-radius: 50%; color: #7a8d98; font-size: 12px; font-weight: 800; }
 .booking-progress span.active { border-color: #4a67df; background: #4a67df; color: white; }
@@ -312,7 +312,12 @@
   .booking-progress strong { display: none; }
   .booking-form, .booking-payment { padding: 18px 16px 22px; }
   .booking-grid, .booking-counts, .booking-school, .payment-options, .online-payment { grid-template-columns: 1fr; }
-  .upi-details__content { grid-template-columns: minmax(0, 1fr) minmax(150px, 1.25fr); min-height: 135px; }.upi-qr { min-height: 135px; }
+  .upi-details__content { grid-template-columns: 1fr; min-height: 0; gap: 12px; text-align: center; }
+  .upi-details__content > div { align-items: center; }
+  .upi-details__content p { width: 100%; }
+  .upi-details code { display: block; max-width: 100%; overflow-wrap: anywhere; }
+  .upi-qr { width: min(190px, 78vw); height: auto; min-height: 0; justify-self: center; margin: 0 auto; }
+  .upi-details a { width: 100%; justify-content: center; min-height: 44px; }
   .booking-package-card { align-items: flex-start; }
   .booking-summary { grid-template-columns: 1fr; }
   .booking-total { min-height: 120px; }

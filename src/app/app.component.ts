@@ -158,7 +158,7 @@ import { environment } from './environment';
                   <aside class="booking-summary"><div><h3>{{ language === 'mr' ? 'बुकिंग सारांश' : 'Booking Summary' }}</h3><p><span>{{ language === 'mr' ? 'एकूण पाहुणे' : 'Total Guests' }}</span><strong>{{ totalGuests }}</strong></p><p><span>{{ language === 'mr' ? 'भेटीची तारीख' : 'Visit Date' }}</span><strong>{{ visitDate }}</strong></p><p><span>{{ language === 'mr' ? 'पॅकेज' : 'Package' }}</span><strong>{{ selectedBookingPackage }}</strong></p></div><div class="booking-total"><small>{{ language === 'mr' ? 'एकूण रक्कम' : 'Total Amount' }}</small><strong>₹{{ bookingTotal }}</strong><span>{{ language === 'mr' ? 'सर्व समाविष्ट' : 'All inclusive' }}</span></div></aside>
                   @if (bookingSubmitError) { <p class="payment-error">{{ bookingSubmitError }}</p> }
                   @if (paymentSubmitted && !paymentMode) { <p class="payment-error">{{ language === 'mr' ? 'कृपया पेमेंट पद्धत निवडा.' : 'Please select a payment mode.' }}</p> }
-                  <div class="booking-actions"><button type="button" class="booking-back" (click)="bookingStep = 1">← {{ language === 'mr' ? 'मागे' : 'Back' }}</button><button type="button" class="booking-next" (click)="submitBooking()">{{ language === 'mr' ? 'बुकिंग सबमिट करा' : 'Submit Booking' }} <span aria-hidden="true">→</span></button></div>
+                  <div class="booking-actions"><button type="button" class="booking-back" (click)="backToDetails()">← {{ language === 'mr' ? 'मागे' : 'Back' }}</button><button type="button" class="booking-next" (click)="submitBooking()">{{ language === 'mr' ? 'बुकिंग सबमिट करा' : 'Submit Booking' }} <span aria-hidden="true">→</span></button></div>
                 </div>
               }
             }
@@ -351,7 +351,7 @@ export class AppComponent implements OnDestroy {
   email = '';
   paymentScreenshot: File | null = null;
   screenshotName = '';
-  readonly upiId = '9021553797@upi';
+  readonly upiId = '9561627746@ybl';
   language: Language = 'en';
   activePage: 'home' | 'booking' | PageKey = 'home';
   activeSlide = 0;
@@ -359,7 +359,7 @@ export class AppComponent implements OnDestroy {
   private autoplayTimer?: ReturnType<typeof setInterval>;
 
   readonly googleMapsLink = 'https://maps.app.goo.gl/eUtdWRs5X8rzRKmt6';
-  readonly whatsappNumber = '9960809949';
+  readonly whatsappNumber = '9561627746';
   get whatsappChatLink(): string {
     const message = this.language === 'mr'
       ? 'नमस्कार! मला बावडेकर वॉटर पार्क विषयी माहिती हवी आहे.'
@@ -590,7 +590,21 @@ export class AppComponent implements OnDestroy {
     this.detailsSubmitted = true;
     const schoolValid = !this.isSchoolPackage || (!!this.schoolCategory && this.schoolCategoryPrice >= 0);
     const guestsValid = this.isGeneralPackage || this.isHalfDayPackage ? this.totalGuests > 0 : this.guests > 0;
-    if (form.valid && this.visitDate && this.isValidPhone && this.fullName.trim() && schoolValid && guestsValid) this.bookingStep = 2;
+    if (form.valid && this.visitDate && this.isValidPhone && this.fullName.trim() && schoolValid && guestsValid) {
+      this.bookingStep = 2;
+      window.requestAnimationFrame(() => {
+        document.querySelector('.booking-form-wrap')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  }
+
+  backToDetails(): void {
+    this.bookingStep = 1;
+    window.requestAnimationFrame(() => {
+      document.querySelector('.booking-form-wrap')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 
   onPaymentScreenshotChange(event: Event): void {
