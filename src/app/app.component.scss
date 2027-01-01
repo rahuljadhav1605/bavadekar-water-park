@@ -147,7 +147,19 @@
 .package-card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
 .package-card__details { min-height: 46px; border: 1px solid #31566f; border-radius: 7px; background: white; color: #31566f; font-size: 11px; font-weight: 700; transition: background .2s, color .2s, transform .2s; }
 .package-card__details:hover { background: #eef4f7; transform: translateY(-2px); }
-.package-card__actions .package-card__book { margin-top: 0; }
+.package-card__actions .package-card__book { margin-top: 0; border: 0; cursor: pointer; }
+.booking-page { min-height: calc(100dvh - var(--top)); padding: 48px var(--edge) 70px; background: linear-gradient(135deg, #edf8fb 0%, #fffdf3 100%); }
+.booking-page__heading { max-width: 900px; margin: 0 auto 24px; text-align: center; }
+.booking-page__heading h1 { color: var(--ink); font-size: clamp(38px, 5vw, 62px); line-height: 1.05; }
+.booking-page__heading > p:last-child { margin: 10px 0 0; color: #557080; }
+.booking-page__heading strong { color: var(--blue); }
+.booking-form-wrap { max-width: 1100px; min-height: 620px; margin: 0 auto; overflow: hidden; border: 1px solid #dbe8ea; border-radius: 14px; background: white; box-shadow: 0 16px 44px #003f6618; }
+.booking-form { width: 100%; height: 620px; display: block; border: 0; }
+.booking-form-placeholder { min-height: 620px; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 30px; text-align: center; }
+.booking-form-placeholder > span { width: 70px; height: 70px; display: grid; place-items: center; border-radius: 50%; background: #edf5f8; color: var(--blue); font-size: 30px; }
+.booking-form-placeholder h2 { margin: 6px 0 0; color: var(--ink); }
+.booking-form-placeholder p { max-width: 480px; margin: 0; color: #557080; }
+.booking-form-placeholder button { min-height: 44px; margin-top: 12px; padding: 8px 16px; border-radius: 30px; background: var(--blue); color: white; }
 .package-dialog { width: min(900px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); height: auto; margin: auto; padding: 0; border: 0; border-radius: 10px; color: var(--ink); background: white; overflow: hidden; box-shadow: 0 24px 70px #00243d45; }
 .package-dialog::backdrop { background: #021d3e88; backdrop-filter: blur(3px); }
 .package-dialog__panel { max-height: calc(100dvh - 32px); overflow: hidden; }
@@ -243,6 +255,9 @@
   .wrap { padding: 55px var(--edge) 65px; }
   .feature-grid, .content-grid, .ride-grid, .package-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 30px; }
   .package-card__actions { grid-template-columns: 1fr 1fr; }
+  .booking-page { padding: 38px 5vw 50px; }
+  .booking-form-wrap, .booking-form-placeholder { min-height: 620px; }
+  .booking-form { height: 620px; }
   .package-dialog { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
   .package-dialog__panel { max-height: calc(100dvh - 20px); }
   .package-dialog__top { height: 170px; }

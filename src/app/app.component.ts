@@ -1,4 +1,5 @@
 import { DOCUMENT } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Component, HostListener, OnDestroy, inject } from '@angular/core';
 import { Language, ParkCard, PageKey, SiteTranslation, translations } from './translations';
 
@@ -71,7 +72,27 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
     </dialog>
 
     <main id="main-content">
-      @if (activePage === 'home') {
+      @if (activePage === 'booking') {
+        <section class="booking-page" aria-labelledby="booking-title">
+          <div class="booking-page__heading">
+            <p class="eyebrow">{{ language === 'mr' ? 'तुमची भेट निश्चित करा' : 'RESERVE YOUR DAY' }}</p>
+            <h1 id="booking-title">{{ language === 'mr' ? 'तिकीट बुक करा' : 'Book Your Ticket' }}</h1>
+            @if (selectedBookingPackage) { <p>{{ language === 'mr' ? 'निवडलेले पॅकेज:' : 'Selected package:' }} <strong>{{ selectedBookingPackage }}</strong></p> }
+          </div>
+          <div class="booking-form-wrap">
+            @if (googleFormEmbedUrl) {
+              <iframe class="booking-form" [src]="safeGoogleFormUrl" [title]="language === 'mr' ? 'बावडेकर वॉटर पार्क बुकिंग फॉर्म' : 'Bavadekar Water Park booking form'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            } @else {
+              <div class="booking-form-placeholder">
+                <span aria-hidden="true">▦</span>
+                <h2>{{ language === 'mr' ? 'Google फॉर्म कनेक्ट करा' : 'Connect your Google Form' }}</h2>
+                <p>{{ language === 'mr' ? 'बुकिंग प्रतिसाद मिळवण्यासाठी तुमचा Google Form embed URL लावा.' : 'Add your Google Form embed URL to collect booking responses.' }}</p>
+                <button type="button" (click)="goHome($event, menuDialog)">{{ language === 'mr' ? 'मुख्यपृष्ठावर जा' : 'Back to the park' }}</button>
+              </div>
+            }
+          </div>
+        </section>
+      } @else if (activePage === 'home') {
         <section class="hero" [attr.aria-roledescription]="copy.carouselRole" [attr.aria-label]="copy.heroLabel" (mouseenter)="pauseCarousel()" (mouseleave)="resumeCarousel()" (focusin)="pauseCarousel()" (focusout)="resumeCarousel()">
           @for (slide of slides; track slide.id; let i = $index) {
             <img class="hero__photo" [class.hero__photo--active]="i === activeSlide" [src]="slide.image" [alt]="slide.alt" [attr.aria-hidden]="i === activeSlide ? null : 'true'" [attr.fetchpriority]="i === activeSlide ? 'high' : 'auto'">
@@ -202,7 +223,7 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                       }
                       <div class="package-card__actions">
                         <button class="package-card__details" type="button" (click)="openPackageDetails(package, packageDialog)">{{ language === 'mr' ? 'तपशील पाहा' : 'View Details' }}</button>
-                        <a class="package-card__book" [href]="'mailto:hello@bavadekar.example?subject=' + package.title">{{ language === 'mr' ? 'बुक करा' : 'Book Now' }} <span aria-hidden="true">↗</span></a>
+                        <button class="package-card__book" type="button" (click)="openBooking(package.title)">{{ language === 'mr' ? 'बुक करा' : 'Book Now' }} <span aria-hidden="true">↗</span></button>
                       </div>
                     </div>
                   </article>
@@ -230,11 +251,14 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
 })
 export class AppComponent implements OnDestroy {
   private readonly document = inject(DOCUMENT);
+  private readonly sanitizer = inject(DomSanitizer);
+  readonly googleFormEmbedUrl = '';
   menuOpen = false;
   packageDialogOpen = false;
   selectedPackage: ParkCard | null = null;
+  selectedBookingPackage = '';
   language: Language = 'en';
-  activePage: 'home' | PageKey = 'home';
+  activePage: 'home' | 'booking' | PageKey = 'home';
   activeSlide = 0;
   autoplayPaused = false;
   private autoplayTimer?: ReturnType<typeof setInterval>;
@@ -259,6 +283,10 @@ export class AppComponent implements OnDestroy {
       image: 'https://images.pexels.com/photos/1291448/pexels-photo-1291448.jpeg?auto=compress&cs=tinysrgb&w=2200',
     },
   ];
+
+  get safeGoogleFormUrl(): SafeResourceUrl | null {
+    return this.googleFormEmbedUrl ? this.sanitizer.bypassSecurityTrustResourceUrl(this.googleFormEmbedUrl) : null;
+  }
 
   get copy(): SiteTranslation {
     return translations[this.language];
@@ -313,7 +341,7 @@ export class AppComponent implements OnDestroy {
 
   private syncPageFromUrl(): void {
     const pageKey = window.location.hash.slice(1);
-    this.activePage = pageKey === 'home' ? 'home' : this.menuItems.find((item) => item.key === pageKey)?.key ?? 'home';
+    this.activePage = pageKey === 'home' ? 'home' : pageKey === 'booking' ? 'booking' : this.menuItems.find((item) => item.key === pageKey)?.key ?? 'home';
   }
 
   nextSlide(): void {
@@ -363,6 +391,13 @@ export class AppComponent implements OnDestroy {
 
   closePackageOnBackdrop(event: MouseEvent, dialog: HTMLDialogElement): void {
     if (event.target === dialog) this.closePackageDetails(dialog);
+  }
+
+  openBooking(packageTitle: string): void {
+    this.selectedBookingPackage = packageTitle;
+    this.activePage = 'booking';
+    window.history.pushState({ page: 'booking' }, '', '#booking');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   openPage(page: PageKey, event: Event, dialog: HTMLDialogElement): void {
