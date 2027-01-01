@@ -100,11 +100,58 @@
 .page-intro h2 span { color: var(--blue); }
 .page-intro > p { max-width: 570px; margin: 0 0 5px; color: #45677e; }
 .content-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ride-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ride-card { overflow: hidden; border: 1px solid #dbe8e9; border-radius: 18px; background: white; box-shadow: 0 8px 24px #003f660c; }
+.ride-card__image { position: relative; height: 210px; overflow: hidden; background: #dff2f4; }
+.ride-card__image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s ease; }
+.ride-card:hover .ride-card__image img { transform: scale(1.045); }
+.ride-card__number { position: absolute; top: 13px; left: 13px; min-width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #ffffffeb; color: var(--blue); font-size: 11px; font-weight: 800; box-shadow: 0 4px 12px #003f6624; }
+.ride-card__copy { min-height: 178px; padding: 21px 22px 22px; }
+.ride-card__copy h3 { margin: 0 0 7px; color: var(--ink); font: 650 24px/1.15 Fredoka, 'Trebuchet MS', 'Nirmala UI', sans-serif; }
+.ride-card__copy p { margin: 0; color: #355a73; font-size: 14px; line-height: 1.7; }
+.ride-card__copy small { display: block; margin-top: 12px; color: var(--blue); font-size: 12px; font-weight: 700; }
+.package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.package-card { overflow: hidden; border: 1px solid #e1e8ea; border-radius: 16px; background: white; box-shadow: 0 10px 28px #003f6612; }
+.package-card__header { min-height: 70px; display: grid; place-items: center; background: #4a67df; color: white; }
+.package-card__header span { font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+.package-card__body { padding: 20px; }
+.package-card__body h3 { margin: 0 0 12px; color: #4a67df; text-align: center; font: 750 20px/1.2 Fredoka, 'Trebuchet MS', 'Nirmala UI', sans-serif; }
+.package-card__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+.package-card__meta p { margin: 0; display: flex; align-items: center; gap: 6px; color: #587080; font-size: 11px; }
+.package-card__meta p span { color: #5d7381; }
+.package-card__age { margin: 0 0 14px; color: #5d7381; font-size: 11px; }
+.package-card__section { margin-top: 13px; }
+.package-card__section h4 { margin: 0 0 8px; color: #31566f; font-size: 12px; }
+.package-card__section ul { margin: 0; padding: 0; list-style: none; }
+.package-card__section li { position: relative; margin: 5px 0; padding-left: 14px; color: #557080; font-size: 10px; line-height: 1.55; }
+.package-card__section li::before { content: '•'; position: absolute; left: 2px; color: #4a67df; }
+.package-card__prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.package-card__prices > div { min-height: 58px; padding: 8px 6px; border: 1px solid #e1e7e9; border-radius: 7px; background: #f1f5ff; text-align: center; }
+.package-card__prices strong { display: block; color: #4a67df; font-size: 9px; line-height: 1.35; }
+.package-card__prices strong b { color: #31566f; font-size: 12px; }
+.package-card__prices small { display: block; margin-top: 3px; color: #7a8d98; font-size: 8px; }
+.package-card__timings { display: flex; flex-wrap: wrap; gap: 5px; }
+.package-card__timings span, .package-card__features span { display: inline-flex; padding: 5px 8px; border-radius: 20px; background: #edf1ff; color: #4a67df; font-size: 9px; font-weight: 700; }
+.package-card__features { display: flex; flex-wrap: wrap; gap: 5px; }
+.package-card__book { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; border-radius: 7px; background: #4a67df; color: white; font-size: 11px; }
+.package-card:nth-child(2) .package-card__book { background: #eef2ff; color: #4a67df; border: 1px solid #4a67df; }
 .info-card { position: relative; min-height: 205px; padding: 25px; border-radius: 22px; background: var(--pale); }
 .info-card__number { display: block; margin-bottom: 17px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .info-card h3 { margin: 0 0 7px; font: 650 24px/1.15 Fredoka, 'Trebuchet MS', sans-serif; }
 .info-card p { margin: 0; color: #355a73; font-size: 14px; }
 .info-card small { display: block; margin-top: 13px; color: var(--blue); font-size: 12px; font-weight: 700; }
+.map-location { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .45fr); gap: 18px; }
+.map-location__map { position: relative; min-height: 470px; overflow: hidden; border: 1px solid #d7e5e9; border-radius: 18px; background: #edf5ef; }
+.map-location__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-location__place { position: absolute; z-index: 2; top: 18px; left: 18px; max-width: calc(100% - 36px); display: flex; align-items: center; gap: 11px; padding: 11px 13px; border: 1px solid #dde7e8; border-radius: 8px; background: white; box-shadow: 0 5px 18px #003f6624; }
+.map-location__place-icon { width: 29px; height: 29px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: #e8f2fb; color: #e34839; font-size: 16px; }
+.map-location__place span:last-child { display: grid; }
+.map-location__place strong { color: #173f5d; font-size: 14px; line-height: 1.25; }
+.map-location__place small { margin-top: 3px; color: #5d7381; font-size: 10px; }
+.map-location__open { position: absolute; z-index: 2; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 15px; border-radius: 30px; background: var(--blue); color: white; font-size: 12px; box-shadow: 0 5px 16px #003f6638; }
+.map-location__open span { font-size: 17px; }
+.map-location__details { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.map-location__details .info-card { min-height: 0; }
 .faq-list { max-width: 950px; margin: 0 auto 30px; }
 .faq-list details { padding: 18px 4px; border-bottom: 1px solid #abc; }
 .faq-list summary { cursor: pointer; font-size: 18px; font-weight: 750; }
@@ -117,7 +164,7 @@
 .site-footer > p { margin: 0; font-size: 13px; }.site-footer > span { font-size: 12px; color: #d6e8f4; }
 
 @media (max-width: 1023px) {
-  .feature-grid, .content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-grid, .content-grid, .ride-grid, .package-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { height: min(760px, calc(100svh - var(--top))); }
 }
 @media (max-width: 767px) {
@@ -147,7 +194,9 @@
   .hero__hint { gap: 0; font-size: 0; }
   .hero__hint span { width: 42px; height: 42px; font-size: 17px; }
   .wrap { padding: 55px var(--edge) 65px; }
-  .feature-grid, .content-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 30px; }
+  .feature-grid, .content-grid, .ride-grid, .package-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 30px; }
+  .ride-card__image { height: 220px; }
+  .ride-card__copy { min-height: 0; }
   .feature-card { min-height: 185px; }
   .park-note { grid-template-columns: 1fr; gap: 22px; padding: 38px var(--edge); }
   .park-note__copy h2 { font-size: 34px; }
@@ -164,6 +213,11 @@
   .page-intro > p { font-size: 14px; }
   .info-card { min-height: 0; padding: 22px; }
   .info-card h3 { font-size: 23px; }
+  .map-location { grid-template-columns: 1fr; }
+  .map-location__map { min-height: 390px; }
+  .map-location__place { top: 12px; left: 12px; max-width: calc(100% - 24px); }
+  .map-location__open { right: 12px; bottom: 12px; }
+  .map-location__details { grid-template-columns: 1fr; }
   .site-footer { flex-direction: column; gap: 13px; padding: 30px 5vw; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {

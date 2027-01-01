@@ -6,7 +6,7 @@ export interface ParkPage {
   title: string;
   eyebrow: string;
   intro: string;
-  cards: { title: string; description: string; detail?: string }[];
+  cards: { title: string; description: string; detail?: string; image?: string; imageAlt?: string; badge?: string; duration?: string; categoryCount?: string; prices?: { label: string; amount: string; note?: string }[]; included?: string[]; timings?: string[]; features?: string[] }[];
 }
 
 export interface SlideText {
@@ -60,7 +60,7 @@ export interface SiteTranslation {
 export const translations: Record<Language, SiteTranslation> = {
   en: {
     pageTitle: 'Bavadekar Water Park — Make a splash',
-    metaDescription: 'A full day of sunshine, slides and splash-worthy memories at Bavadekar Water Park.',
+    metaDescription: 'A full day of slides and splash-worthy memories at Bavadekar Water Park.',
     skip: 'Skip to content',
     homeAria: 'Bavadekar Water Park home',
     logoAlt: 'Bavadekar Water Park',
@@ -76,9 +76,9 @@ export const translations: Record<Language, SiteTranslation> = {
     nextSlide: 'Next slide',
     showSlide: 'Show slide',
     scrollToExplore: 'Scroll to explore',
-    welcomeEyebrow: 'A LITTLE MORE SUMMER',
+    welcomeEyebrow: 'A FULL YEAR OF FUN',
     welcomeTitle: 'Make room for',
-    welcomeHighlight: 'sunshine.',
+    welcomeHighlight: 'water park adventures.',
     welcomeIntro: 'From palm-lined lazy rivers to heart-racing slides, Bavadekar Water Park is your all-day escape for making the best kind of waves.',
     natureEyebrow: 'A GIFT FROM NATURE',
     natureTitle: 'A peaceful place for family moments',
@@ -104,7 +104,7 @@ export const translations: Record<Language, SiteTranslation> = {
     },
     slides: [
       { alt: 'Bright orange, teal, and purple water slides twisting into a clear pool', title: 'Go with', highlight: 'the Flow', description: 'Grab a tube and drift beneath the palms on a quiet bend of the lazy river.' },
-      { alt: 'A colorful children’s splash park with water slides, fountains, and play features', title: 'Dive into', highlight: 'Summer', description: 'Cool off, stretch out, and make every sun-soaked moment count.' },
+      { alt: 'A colorful children’s splash park with water slides, fountains, and play features', title: 'Dive into', highlight: 'Your Day', description: 'Cool off, stretch out, and make every moment count.' },
       { alt: 'Aerial view of a water park with pools, slides, and colorful play areas', title: 'Chase the', highlight: 'Big Splash', description: 'Bring your crew for a day full of thrilling rides and happy waves.' },
     ],
     pages: {
@@ -119,32 +119,32 @@ export const translations: Record<Language, SiteTranslation> = {
       rides: {
         title: 'Find your ride', eyebrow: 'THRILLS, FLOATS & SPLASHES', intro: 'Pick your pace: hold on for a wild ride, drift beneath the palms, or make a splash close to shore.',
         cards: [
-          { title: 'The Big Whoosh', description: 'A twisting, high-speed ride for the brave-at-heart.', detail: 'Thrill level · Big splash' },
-          { title: 'Lazy Lagoon', description: 'Grab a tube and drift beneath the palms on a quiet bend of the river.', detail: 'Thrill level · Take it easy' },
-          { title: 'Little Tides', description: 'A colorful water-play zone with pint-sized slides and gentle sprays.', detail: 'Thrill level · Little splashes' },
-          { title: 'Wave Pool', description: 'Make new friends in the shallows or bob along with the waves.', detail: 'Thrill level · Family favorite' },
-          { title: 'Sunset Slides', description: 'Race your crew side by side and see who gets to the bottom first.', detail: 'Thrill level · Fast & fun' },
-          { title: 'Palm Cove', description: 'Take a breather in a calm pool surrounded by tropical greenery.', detail: 'Thrill level · Relax' },
+          { title: 'The Big Whoosh', description: 'A twisting, high-speed ride for the brave-at-heart.', detail: 'Thrill level · Big splash', image: 'https://images.pexels.com/photos/31166929/pexels-photo-31166929.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Colorful twisting water slides' },
+          { title: 'Lazy Lagoon', description: 'Grab a tube and drift beneath the palms on a quiet bend of the river.', detail: 'Thrill level · Take it easy', image: 'https://images.pexels.com/photos/1291448/pexels-photo-1291448.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Relaxing water park pool and lagoon' },
+          { title: 'Little Tides', description: 'A colorful water-play zone with pint-sized slides and gentle sprays.', detail: 'Thrill level · Little splashes', image: 'https://images.pexels.com/photos/39897030/pexels-photo-39897030.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Children enjoying a colorful splash play area' },
+          { title: 'Wave Pool', description: 'Make new friends in the shallows or bob along with the waves.', detail: 'Thrill level · Family favorite', image: 'https://images.pexels.com/photos/18320723/pexels-photo-18320723.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Guests enjoying a pool and water attraction' },
+          { title: 'Sunset Slides', description: 'Race your crew side by side and see who gets to the bottom first.', detail: 'Thrill level · Fast & fun', image: 'https://images.pexels.com/photos/15756917/pexels-photo-15756917.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Bright water slides under a blue sky' },
+          { title: 'Palm Cove', description: 'Take a breather in a calm pool surrounded by tropical greenery.', detail: 'Thrill level · Relax', image: 'https://images.pexels.com/photos/13760398/pexels-photo-13760398.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'Serene swimming pool surrounded by greenery' },
         ],
       },
       tickets: {
         title: 'Tickets & offers', eyebrow: 'YOUR BEST DAY STARTS HERE', intro: 'Choose a pass for your kind of day. Every ticket includes access to the park and its open attractions.',
         cards: [
-          { title: 'Day pass', description: 'One epic day. All the rides.', detail: '₹39 per person · Kids under 3 splash free' },
-          { title: 'Season pass', description: 'Your summer, on repeat.', detail: '₹89 per person · Unlimited visits all season' },
-          { title: 'Family bundle', description: 'Four passes. One happy crew.', detail: '₹129 for 4 people · Save over single tickets' },
+          { title: 'GENERAL PACKAGE', description: 'Full Day', detail: 'Above 3.3 ft to 4.6 ft', badge: 'Multi-Price', duration: 'Full Days', categoryCount: '2 Price Categories', prices: [{ label: 'Adults', amount: '₹1000', note: 'Day pass' }, { label: 'Kids', amount: '₹600', note: 'Above 3.3 ft' }], included: ['Breakfast (unlimited)', 'Lunch (unlimited)', 'Waterpark access', 'Kids water activity', 'Play Station'] },
+          { title: 'SCHOOL TRIP PACKAGE', description: 'Full Day', detail: '6 ft to 12 ft categories', badge: 'Multi-Price', duration: 'Full Day', categoryCount: '6 Price Categories', prices: [{ label: 'LKG–UKG', amount: '₹450', note: 'Child entry' }, { label: '5th–10th', amount: '₹550', note: 'School group' }, { label: '11th–12th', amount: '₹750', note: 'Above 11 ft' }, { label: 'Moms & Dads', amount: '₹1000', note: 'Adult entry' }, { label: 'Class 4–6', amount: '₹650', note: 'Custom groups' }], included: ['Welcome to Baliraja Water Park', 'Agro Tourism', 'Group-friendly activities'], features: ['Dress code required', 'Comfortable footwear recommended'] },
+          { title: 'HALF DAY PACKAGE', description: '3 Hours', detail: '₹500 per person (above 3.3 ft)', badge: 'Water Park', duration: '3 Hours', categoryCount: '₹500 per person', prices: [{ label: 'Adults', amount: '₹500', note: 'Above 3.3 ft' }, { label: 'Kids', amount: '₹400', note: 'As per park policy' }], timings: ['11:00 AM to 2:00 PM', '3:00 PM to 6:00 PM'], included: ['HALF DAY DHAMAKA PACKAGE', 'Baliraja Water Park & Agro Tourism', 'Miraj'], features: ['Wave Pool', 'Water Slides'] },
         ],
       },
       timings: {
-        title: 'Rides & timings', eyebrow: 'PLAN YOUR SPLASH', intro: 'The park is open daily from 10am to 7pm during the summer season. Ride availability may vary with weather and maintenance.',
+        title: 'Rides & timings', eyebrow: 'PLAN YOUR SPLASH', intro: 'The park is open daily from 10am to 7pm throughout the year. Ride availability may vary with weather and maintenance.',
         cards: [
-          { title: 'Park hours', description: 'Open daily, 10:00am–7:00pm.', detail: 'Season: May–September' },
+          { title: 'Park hours', description: 'Open daily, 10:00am–7:00pm.', detail: 'Available year-round' },
           { title: 'Ride sessions', description: 'Most attractions open with the park. Check posted signs on arrival for current queue and session details.', detail: 'Some rides have height requirements' },
           { title: 'Beat the rush', description: 'Arrive near opening for a little more pool time and shorter waits on popular slides.', detail: 'Hours may change on special event days' },
         ],
       },
       food: {
-        title: 'Food & beverages', eyebrow: 'REFUEL, THEN RE-FLOAT', intro: 'Take a break from the water with crowd-pleasing bites, cool drinks, and sunny spots to sit together.',
+        title: 'Food & beverages', eyebrow: 'REFUEL, THEN RE-FLOAT', intro: 'Take a break from the water with crowd-pleasing bites, cool drinks, and comfortable spots to sit together.',
         cards: [
           { title: 'The Wave Shack', description: 'Burgers, crispy fries, and easy favorites for the whole crew.', detail: 'Poolside · Lunch & snacks' },
           { title: 'Citrus Splash', description: 'Fresh lemonade, fruit coolers, and icy treats for hot afternoons.', detail: 'Drinks · Something sweet' },
@@ -191,7 +191,7 @@ export const translations: Record<Language, SiteTranslation> = {
   },
   mr: {
     pageTitle: 'बावडेकर वॉटर पार्क — धमाल करा!',
-    metaDescription: 'बावडेकर वॉटर पार्कमध्ये उन्हाळ्याचा आनंद, रोमांचक वॉटर स्लाइड्स आणि अविस्मरणीय आठवणी अनुभवा.',
+    metaDescription: 'बावडेकर वॉटर पार्कमध्ये रोमांचक वॉटर स्लाइड्स आणि अविस्मरणीय आठवणी अनुभवा.',
     skip: 'मुख्य मजकूराकडे जा',
     homeAria: 'बावडेकर वॉटर पार्क मुख्यपृष्ठ',
     logoAlt: 'बावडेकर वॉटर पार्क',
@@ -207,8 +207,8 @@ export const translations: Record<Language, SiteTranslation> = {
     nextSlide: 'पुढील स्लाइड',
     showSlide: 'स्लाइड दाखवा',
     scrollToExplore: 'पाहण्यासाठी खाली जा',
-    welcomeEyebrow: 'उन्हाळ्याचा आनंद आणखी वाढवा',
-    welcomeTitle: 'सूर्यप्रकाशात',
+    welcomeEyebrow: 'संपूर्ण वर्षाची मजा',
+    welcomeTitle: 'कुटुंबासोबत',
     welcomeHighlight: 'धम्माल करा!',
     welcomeIntro: 'हिरव्यागार आळशी नदीपासून थरारक वॉटर स्लाइड्सपर्यंत—बावडेकर वॉटर पार्कमध्ये संपूर्ण दिवस मजा, पाणी आणि आठवणींचा!',
     natureEyebrow: 'निसर्गाची अद्भुत देणगी',
@@ -221,7 +221,7 @@ export const translations: Record<Language, SiteTranslation> = {
       { title: 'दिवसभराची मजा', description: 'तुमचे तिकीट निवडा आणि थेट धमाल सुरू करा.' },
       { title: 'भेटीचे नियोजन करा', description: 'वेळा, उपयोगी सूचना आणि येण्यापूर्वीची सर्व माहिती.' },
     ],
-    ctaEyebrow: 'उन्हात भेटूया!',
+    ctaEyebrow: 'तुमच्या आजूबाजूची मजा येथे!',
     ctaTitle: 'पाण्यात धमाल करायला तयार?',
     ticketsButton: 'तिकिटे आणि ऑफर्स',
     backHome: '← उद्यानाच्या मुख्यपृष्ठावर',
@@ -235,7 +235,7 @@ export const translations: Record<Language, SiteTranslation> = {
     },
     slides: [
       { alt: 'निळ्या स्वच्छ तलावात उतरणाऱ्या रंगीबेरंगी वॉटर स्लाइड्स', title: 'लाटांसोबत', highlight: 'वाहत चला', description: 'ट्यूब घ्या आणि हिरव्यागार झाडांखालून जाणाऱ्या शांत नदीत निवांत तरंगत राहा.' },
-      { alt: 'मुलांसाठी रंगीबेरंगी स्प्लॅश पार्क, स्लाइड्स आणि कारंजे', title: 'उन्हाळ्यात', highlight: 'बुडी मारा', description: 'थंड पाण्यात मजा करा, निवांत व्हा आणि उन्हाळ्यातील प्रत्येक क्षणाचा आनंद घ्या.' },
+      { alt: 'मुलांसाठी रंगीबेरंगी स्प्लॅश पार्क, स्लाइड्स आणि कारंजे', title: 'आजच', highlight: 'पाण्यात बुडी मारा', description: 'थंड पाण्यात मजा करा, निवांत व्हा आणि प्रत्येक क्षणाचा आनंद घ्या.' },
       { alt: 'पूल, स्लाइड्स आणि रंगीबेरंगी खेळाची ठिकाणे असलेले वॉटर पार्क—वरून घेतलेले दृश्य', title: 'मोठ्या', highlight: 'थरारासाठी या', description: 'मित्रमंडळींना सोबत आणा आणि रोमांचक राइड्स व पाण्याच्या मजेत पूर्ण दिवस घालवा.' },
     ],
     pages: {
@@ -250,35 +250,35 @@ export const translations: Record<Language, SiteTranslation> = {
       rides: {
         title: 'तुमची राइड निवडा', eyebrow: 'थरार, तरंग आणि स्प्लॅश', intro: 'तुमच्या आवडीनुसार निवडा: भन्नाट राइडचा थरार घ्या, झाडांखालून निवांत तरंगा किंवा पाण्यात मनसोक्त खेळा.',
         cards: [
-          { title: 'द बिग हूश', description: 'धाडसी मनांसाठी वळणावळणाची, वेगवान राइड.', detail: 'थरार · मोठा स्प्लॅश' },
-          { title: 'लेझी लगून', description: 'ट्यूब घ्या आणि नदीच्या शांत वळणावर झाडांखालून निवांत तरंगा.', detail: 'थरार · निवांत मजा' },
-          { title: 'लिटल टाइड्स', description: 'लहान मुलांसाठी रंगीबेरंगी खेळाचे क्षेत्र, छोट्या स्लाइड्स आणि पाण्याचे फवारे.', detail: 'थरार · छोट्या उड्या' },
-          { title: 'वेव्ह पूल', description: 'उथळ पाण्यात मित्र बनवा किंवा लाटांवर मजेत डुलत राहा.', detail: 'थरार · कुटुंबाची आवडती' },
-          { title: 'सनसेट स्लाइड्स', description: 'मित्रांसोबत शेजारी शेजारी शर्यत लावा—खाली आधी कोण पोहोचतं ते पाहा.', detail: 'थरार · वेगवान मजा' },
-          { title: 'पाम कोव्ह', description: 'हिरव्यागार झाडांनी वेढलेल्या शांत तलावाजवळ थोडा विसावा घ्या.', detail: 'थरार · आराम' },
+          { title: 'द बिग हूश', description: 'धाडसी मनांसाठी वळणावळणाची, वेगवान राइड.', detail: 'थरार · मोठा स्प्लॅश', image: 'https://images.pexels.com/photos/31166929/pexels-photo-31166929.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'रंगीबेरंगी वळणावळणाच्या वॉटर स्लाइड्स' },
+          { title: 'लेझी लगून', description: 'ट्यूब घ्या आणि नदीच्या शांत वळणावर झाडांखालून निवांत तरंगा.', detail: 'थरार · निवांत मजा', image: 'https://images.pexels.com/photos/1291448/pexels-photo-1291448.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'वॉटर पार्कतील शांत पूल आणि लगून' },
+          { title: 'लिटल टाइड्स', description: 'लहान मुलांसाठी रंगीबेरंगी खेळाचे क्षेत्र, छोट्या स्लाइड्स आणि पाण्याचे फवारे.', detail: 'थरार · छोट्या उड्या', image: 'https://images.pexels.com/photos/39897030/pexels-photo-39897030.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'रंगीबेरंगी स्प्लॅश प्ले क्षेत्रात खेळणारी मुले' },
+          { title: 'वेव्ह पूल', description: 'उथळ पाण्यात मित्र बनवा किंवा लाटांवर मजेत डुलत राहा.', detail: 'थरार · कुटुंबाची आवडती', image: 'https://images.pexels.com/photos/18320723/pexels-photo-18320723.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'पूल आणि पाण्यातील आकर्षणाचा आनंद घेतलेले पाहुणे' },
+          { title: 'सनसेट स्लाइड्स', description: 'मित्रांसोबत शेजारी शेजारी शर्यत लावा—खाली आधी कोण पोहोचतं ते पाहा.', detail: 'थरार · वेगवान मजा', image: 'https://images.pexels.com/photos/15756917/pexels-photo-15756917.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'निळ्या आकाशाखाली रंगीत वॉटर स्लाइड्स' },
+          { title: 'पाम कोव्ह', description: 'हिरव्यागार झाडांनी वेढलेल्या शांत तलावाजवळ थोडा विसावा घ्या.', detail: 'थरार · आराम', image: 'https://images.pexels.com/photos/13760398/pexels-photo-13760398.jpeg?auto=compress&cs=tinysrgb&w=900', imageAlt: 'हिरवाईच्या सभोवती शांत पोहण्याचा तलाव' },
         ],
       },
       tickets: {
         title: 'तिकिटे आणि ऑफर्स', eyebrow: 'तुमचा सर्वोत्तम दिवस इथून सुरू होतो', intro: 'तुमच्या दिवसासाठी योग्य पास निवडा. प्रत्येक तिकिटात उद्यान आणि सुरू असलेल्या राइड्सचा प्रवेश समाविष्ट आहे.',
         cards: [
-          { title: 'दिवसाचे तिकीट', description: 'एक भन्नाट दिवस. सर्व राइड्स.', detail: 'प्रति व्यक्ती ₹३९ · ३ वर्षांखालील मुलांना मोफत प्रवेश' },
-          { title: 'सीझन पास', description: 'संपूर्ण उन्हाळा—पुन्हा पुन्हा मजा.', detail: 'प्रति व्यक्ती ₹८९ · संपूर्ण सीझन अमर्याद भेटी' },
-          { title: 'फॅमिली बंडल', description: 'चार पास. कुटुंबाची धमाल.', detail: '४ जणांसाठी ₹१२९ · स्वतंत्र तिकिटांपेक्षा बचत' },
+          { title: 'सामान्य पॅकेज', description: 'पूर्ण दिवस', detail: '३.३ फूट ते ४.६ फूट उंचीपर्यंत', badge: 'अनेक मूल्ये', duration: 'पूर्ण दिवस', categoryCount: '२ मूल्य वर्ग', prices: [{ label: 'प्रौढ', amount: '₹1000', note: 'दिवसाचे तिकीट' }, { label: 'मुले', amount: '₹600', note: '३.३ फूट वर' }], included: ['नाश्ता (अमर्याद)', 'दुपारचे जेवण (अमर्याद)', 'वॉटर पार्क प्रवेश', 'मुलांसाठी जलखेळ', 'प्ले स्टेशन'] },
+          { title: 'स्कूल ट्रिप पॅकेज', description: 'पूर्ण दिवस', detail: 'विविध शैक्षणिक वर्गांसाठी', badge: 'अनेक मूल्ये', duration: 'पूर्ण दिवस', categoryCount: '६ मूल्य वर्ग', prices: [{ label: 'एलकेजी–यूकेजी', amount: '₹450', note: 'बाल प्रवेश' }, { label: '५वी–१०वी', amount: '₹550', note: 'शाळा गट' }, { label: '११वी–१२वी', amount: '₹750', note: 'शैक्षणिक गट' }, { label: 'आई–वडील', amount: '₹1000', note: 'प्रौढ प्रवेश' }, { label: '४थी–६वी', amount: '₹650', note: 'सानुकूल गट' }], included: ['बाळीराजा वॉटर पार्कचे स्वागत', 'अॅग्रो टूरिज्म', 'गटासाठी योग्य साहसी उपक्रम'], features: ['योग्य पोशाख आवश्यक', 'आरामदायक चप्पल सुचवली जाते'] },
+          { title: 'अर्ध-दिवस पॅकेज', description: '३ तास', detail: 'प्रति व्यक्ती ₹500 (३.३ फूट वर)', badge: 'वॉटर पार्क', duration: '३ तास', categoryCount: 'प्रति व्यक्ती ₹500', prices: [{ label: 'प्रौढ', amount: '₹500', note: '३.३ फूट वर' }, { label: 'मुले', amount: '₹400', note: 'पार्क नियमानुसार' }], timings: ['सकाळी ११:०० ते दुपारी २:००', 'दुपारी ३:०० ते संध्याकाळी ६:००'], included: ['अर्ध-दिवस धमाका पॅकेज', 'बाळीराजा वॉटर पार्क आणि अॅग्रो टूरिज्म', 'मिरज'], features: ['वेव्ह पूल', 'वॉटर स्लाइड्स'] },
         ],
       },
       timings: {
-        title: 'राइड्सच्या वेळा', eyebrow: 'तुमच्या स्प्लॅशचे नियोजन करा', intro: 'उन्हाळी हंगामात उद्यान दररोज सकाळी १० ते संध्याकाळी ७ खुले असते. हवामान किंवा देखभालीमुळे काही राइड्सच्या वेळा बदलू शकतात.',
+        title: 'राइड्सच्या वेळा', eyebrow: 'तुमच्या स्प्लॅशचे नियोजन करा', intro: 'उद्यान वर्षभर दररोज सकाळी १० ते संध्याकाळी ७ खुले असते. हवामान किंवा देखभालीमुळे काही राइड्सच्या वेळा बदलू शकतात.',
         cards: [
-          { title: 'उद्यानाची वेळ', description: 'दररोज खुले, सकाळी १०:०० ते संध्याकाळी ७:००.', detail: 'हंगाम: मे ते सप्टेंबर' },
+          { title: 'उद्यानाची वेळ', description: 'दररोज खुले, सकाळी १०:०० ते संध्याकाळी ७:००.', detail: 'वर्षभर उपलब्ध' },
           { title: 'राइड्सची वेळ', description: 'बहुतेक राइड्स उद्यान सुरू होताच सुरू होतात. रांगेची आणि सत्रांची ताजी माहिती प्रवेशाजवळील फलकांवर पाहा.', detail: 'काही राइड्ससाठी उंचीची अट आहे' },
           { title: 'गर्दी टाळा', description: 'उद्यान उघडताच या—पूलमध्ये अधिक वेळ आणि लोकप्रिय स्लाइड्ससाठी कमी प्रतीक्षा.', detail: 'विशेष कार्यक्रमांच्या दिवशी वेळा बदलू शकतात' },
         ],
       },
       food: {
-        title: 'खाद्यपदार्थ आणि पेये', eyebrow: 'ऊर्जा घ्या, पुन्हा तरंगायला जा', intro: 'पाण्यातील मजेतून थोडा विराम घ्या—चविष्ट खाऊ, थंड पेये आणि सगळ्यांसोबत बसण्यासाठी उन्हाळी जागा तुमची वाट पाहत आहेत.',
+        title: 'खाद्यपदार्थ आणि पेये', eyebrow: 'ऊर्जा घ्या, पुन्हा तरंगायला जा', intro: 'पाण्यातील मजेतून थोडा विराम घ्या—चविष्ट खाऊ, थंड पेये आणि सगळ्यांसोबत आरामात बसण्यासाठी सोईच्या जागा तुमची वाट पाहत आहेत.',
         cards: [
           { title: 'द वेव्ह शॅक', description: 'बर्गर, कुरकुरीत फ्राइज आणि संपूर्ण कुटुंबासाठी आवडते पदार्थ.', detail: 'पूलजवळ · दुपारचे जेवण आणि स्नॅक्स' },
-          { title: 'सिट्रस स्प्लॅश', description: 'ताजे लिंबूपाणी, फळांचे थंड पेय आणि उन्हाळ्यासाठी गारेगार पदार्थ.', detail: 'पेये · गोड खाऊ' },
+          { title: 'सिट्रस स्प्लॅश', description: 'ताजे लिंबूपाणी, फळांचे थंड पेय आणि गारेगार पदार्थ.', detail: 'पेये · गोड खाऊ' },
           { title: 'पाम पिकनिक', description: 'सावलीत टेबल शोधा आणि राइड्सच्या मध्ये निवांत विश्रांती घ्या.', detail: 'बसण्याची जागा · कुटुंबासाठी योग्य' },
         ],
       },

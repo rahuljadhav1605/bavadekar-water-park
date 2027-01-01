@@ -102,11 +102,83 @@ import { Language, PageKey, SiteTranslation, translations } from './translations
               }
             </div>
           } @else {
-            <div class="content-grid">
-              @for (card of pages[activePage].cards; track card.title; let i = $index) {
-                <article class="info-card"><span class="info-card__number">0{{ i + 1 }}</span><h3>{{ card.title }}</h3><p>{{ card.description }}</p>@if (card.detail) { <small>{{ card.detail }}</small> }</article>
-              }
-            </div>
+            @if (activePage === 'directions') {
+              <div class="map-location">
+                <div class="map-location__map">
+                  <iframe
+                    title="Bavadekar Water Park location map"
+                    src="https://www.google.com/maps?q=Miraj%20Bedag%20Road%2C%20Laxmi%20Nagar%2C%20Bedag&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                  </iframe>
+                  <a class="map-location__place" [href]="googleMapsLink" target="_blank" rel="noopener noreferrer">
+                    <span class="map-location__place-icon" aria-hidden="true">●</span>
+                    <span><strong>Bavadekar Water Park</strong><small>{{ copy.address }}</small></span>
+                  </a>
+                  <a class="map-location__open" [href]="googleMapsLink" target="_blank" rel="noopener noreferrer">
+                    <span aria-hidden="true">↗</span>
+                    {{ language === 'mr' ? 'नकाशा उघडा' : 'Open in Maps' }}
+                  </a>
+                </div>
+                <div class="map-location__details">
+                  @for (card of pages[activePage].cards; track card.title; let i = $index) {
+                    <article class="info-card"><span class="info-card__number">0{{ i + 1 }}</span><h3>{{ card.title }}</h3><p>{{ card.description }}</p>@if (card.detail) { <small>{{ card.detail }}</small> }</article>
+                  }
+                </div>
+              </div>
+            } @else if (activePage === 'rides') {
+              <div class="ride-grid">
+                @for (ride of pages[activePage].cards; track ride.title; let i = $index) {
+                  <article class="ride-card">
+                    <div class="ride-card__image">
+                      <img [src]="ride.image" [alt]="ride.imageAlt || ride.title" loading="lazy">
+                      <span class="ride-card__number">0{{ i + 1 }}</span>
+                    </div>
+                    <div class="ride-card__copy">
+                      <h3>{{ ride.title }}</h3>
+                      <p>{{ ride.description }}</p>
+                      @if (ride.detail) { <small>{{ ride.detail }}</small> }
+                    </div>
+                  </article>
+                }
+              </div>
+            } @else if (activePage === 'tickets') {
+              <div class="package-grid">
+                @for (package of pages[activePage].cards; track package.title; let i = $index) {
+                  <article class="package-card">
+                    <div class="package-card__header"><span>{{ package.badge }}</span></div>
+                    <div class="package-card__body">
+                      <h3>{{ package.title }}</h3>
+                      <div class="package-card__meta">
+                        @if (package.duration) { <p><span aria-hidden="true">◷</span>{{ package.duration }}</p> }
+                        @if (package.categoryCount) { <p><span aria-hidden="true">♙</span>{{ package.categoryCount }}</p> }
+                      </div>
+                      @if (package.detail) { <p class="package-card__age">{{ package.detail }}</p> }
+                      @if (package.included?.length) {
+                        <div class="package-card__section"><h4>{{ language === 'mr' ? 'पॅकेजमध्ये काय आहे?' : "What's Included" }}</h4><ul>@for (item of package.included; track item) { <li>{{ item }}</li> }</ul></div>
+                      }
+                      @if (package.prices?.length) {
+                        <div class="package-card__section"><h4>{{ language === 'mr' ? 'किंमत वर्ग' : 'Price Categories' }}</h4><div class="package-card__prices">@for (price of package.prices; track price.label) { <div><strong>{{ price.label }}<br><b>{{ price.amount }}</b></strong>@if (price.note) { <small>{{ price.note }}</small> }</div> }</div></div>
+                      }
+                      @if (package.timings?.length) {
+                        <div class="package-card__section"><h4>{{ language === 'mr' ? 'उपलब्ध वेळा' : 'Available Timings' }}</h4><div class="package-card__timings">@for (timing of package.timings; track timing) { <span>{{ timing }}</span> }</div></div>
+                      }
+                      @if (package.features?.length) {
+                        <div class="package-card__section"><h4>{{ language === 'mr' ? 'मुख्य वैशिष्ट्ये' : 'Key Features' }}</h4><div class="package-card__features">@for (feature of package.features; track feature) { <span>{{ feature }}</span> }</div></div>
+                      }
+                      <a class="package-card__book" [href]="'mailto:hello@bavadekar.example?subject=' + package.title" type="button">{{ language === 'mr' ? 'बुक करा' : 'Book Now' }} <span aria-hidden="true">↗</span></a>
+                    </div>
+                  </article>
+                }
+              </div>
+            } @else {
+              <div class="content-grid">
+                @for (card of pages[activePage].cards; track card.title; let i = $index) {
+                  <article class="info-card"><span class="info-card__number">0{{ i + 1 }}</span><h3>{{ card.title }}</h3><p>{{ card.description }}</p>@if (card.detail) { <small>{{ card.detail }}</small> }</article>
+                }
+              </div>
+            }
           }
           <button class="back-home" type="button" (click)="goHome($event, menuDialog)">{{ copy.backHome }}</button>
         </section>
@@ -129,6 +201,7 @@ export class AppComponent implements OnDestroy {
   autoplayPaused = false;
   private autoplayTimer?: ReturnType<typeof setInterval>;
 
+  readonly googleMapsLink = 'https://maps.app.goo.gl/eUtdWRs5X8rzRKmt6';
   readonly featureLinks = ['#rides', '#tickets', '#visit'];
   readonly featurePages: PageKey[] = ['rides', 'tickets', 'timings'];
   readonly featureIcons = ['〰', '✳', '☀'];
