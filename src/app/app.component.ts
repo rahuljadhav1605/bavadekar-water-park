@@ -63,7 +63,7 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
               @if (selectedPackage.address || selectedPackage.contact) { <section class="dialog-section dialog-contact"><h3>{{ language === 'mr' ? 'स्थान आणि संपर्क' : 'Location & Contact' }}</h3>@if (selectedPackage.address) { <p><span aria-hidden="true">⌖</span>{{ selectedPackage.address }}</p>}@if (selectedPackage.contact) { <p><span aria-hidden="true">☎</span>{{ selectedPackage.contact }}</p>}</section> }
             </div>
             @if (selectedPackage.prices?.length) {
-              <aside class="package-dialog__prices"><h3>{{ language === 'mr' ? 'किंमत वर्ग' : 'Price Categories' }}</h3>@for (price of selectedPackage.prices; track price.label) { <div><span>{{ price.label }}<small>{{ price.note }}</small></span><strong>{{ price.amount }}</strong></div> }<a [href]="'mailto:hello@bavadekar.example?subject=' + selectedPackage.title">{{ language === 'mr' ? 'पॅकेज बुक करा' : 'Select Category & Book Now' }}</a></aside>
+              <aside class="package-dialog__prices"><h3>{{ language === 'mr' ? 'किंमत वर्ग' : 'Price Categories' }}</h3>@for (price of selectedPackage.prices; track price.label) { <div><span>{{ price.label }}<small>{{ price.note }}</small></span><strong>{{ price.amount }}</strong></div> }</aside>
             }
           </div>
         </article>
@@ -127,7 +127,7 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
         </section>
         <section class="page-content wrap">
           <p class="eyebrow">{{ pages[activePage].eyebrow }}</p>
-          <div class="page-intro"><h2>{{ pages[activePage].title }}<span>.</span></h2><p>{{ pages[activePage].intro }}</p></div>
+          <div class="page-intro"><h2>{{ pages[activePage].sectionTitle || pages[activePage].title }}<span>.</span></h2><p>{{ pages[activePage].intro }}</p></div>
           @if (activePage === 'faq') {
             <div class="faq-list">
               @for (card of pages[activePage].cards; track card.title) {

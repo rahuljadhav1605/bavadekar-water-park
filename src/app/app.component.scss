@@ -158,8 +158,8 @@
 .package-dialog__title span { display: inline-block; margin-bottom: 7px; padding: 5px 9px; border-radius: 30px; background: var(--yellow); color: var(--ink); font-size: 9px; font-weight: 800; }
 .package-dialog__title h2 { margin: 0; font-size: 30px; line-height: 1.05; }
 .package-dialog__close { position: absolute; z-index: 3; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #ffffffed; color: var(--ink); font-size: 29px; line-height: 1; }
-.package-dialog__body { max-height: calc(100dvh - 242px); display: grid; grid-template-columns: minmax(0, 1fr) 250px; overflow: hidden; }
-.package-dialog__main { overflow-y: auto; padding: 22px 24px 30px; }
+.package-dialog__body { max-height: calc(100dvh - 242px); display: grid; grid-template-columns: minmax(0, 1fr) 250px; overflow-y: auto; overscroll-behavior: contain; }
+.package-dialog__main { min-width: 0; padding: 22px 24px 30px; }
 .dialog-section { padding: 0 0 17px; border-bottom: 1px solid #e5ecee; }
 .dialog-section + .dialog-section { padding-top: 16px; }
 .dialog-section:last-child { border-bottom: 0; }
@@ -176,13 +176,12 @@
 .dialog-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .dialog-pills span { padding: 6px 9px; border-radius: 30px; background: #edf1ff; color: #4a67df; font-size: 10px; font-weight: 700; }
 .dialog-contact p { display: flex; gap: 7px; align-items: flex-start; margin: 7px 0; }
-.package-dialog__prices { display: flex; flex-direction: column; gap: 8px; padding: 20px 18px; border-left: 1px solid #e5ecee; background: #f8fbfb; overflow-y: auto; }
+.package-dialog__prices { display: flex; flex-direction: column; gap: 8px; align-self: start; min-width: 0; padding: 20px 18px; border-left: 1px solid #e5ecee; background: #f8fbfb; }
 .package-dialog__prices h3 { margin: 0 0 4px; color: #31566f; font-size: 13px; }
 .package-dialog__prices > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; padding: 8px 10px; border: 1px solid #e1e8ea; border-radius: 7px; background: white; }
 .package-dialog__prices span { color: #31566f; font-size: 10px; font-weight: 800; }
 .package-dialog__prices small { display: block; margin-top: 3px; color: #7a8d98; font-size: 8px; }
 .package-dialog__prices strong { color: #4a67df; font-size: 13px; }
-.package-dialog__prices a { min-height: 44px; display: grid; place-items: center; margin-top: auto; border-radius: 7px; background: #31566f; color: white; font-size: 10px; text-align: center; }
 .info-card { position: relative; min-height: 205px; padding: 25px; border-radius: 22px; background: var(--pale); }
 .info-card__number { display: block; margin-bottom: 17px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .info-card h3 { margin: 0 0 7px; font: 650 24px/1.15 Fredoka, 'Trebuchet MS', sans-serif; }
@@ -249,10 +248,9 @@
   .package-dialog__top { height: 170px; }
   .package-dialog__title { left: 16px; bottom: 14px; }
   .package-dialog__title h2 { font-size: 23px; }
-  .package-dialog__body { max-height: calc(100dvh - 190px); grid-template-columns: 1fr; overflow-y: auto; }
+  .package-dialog__body { max-height: calc(100dvh - 190px); grid-template-columns: 1fr; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .package-dialog__main { overflow: visible; padding: 18px 16px 20px; }
   .package-dialog__prices { border-left: 0; border-top: 1px solid #e5ecee; overflow: visible; }
-  .package-dialog__prices a { margin-top: 8px; }
   .dialog-section dl { grid-template-columns: 1fr; }
   .ride-card__image { height: 220px; }
   .ride-card__copy { min-height: 0; }
