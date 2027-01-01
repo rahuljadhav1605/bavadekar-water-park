@@ -1,11 +1,12 @@
 import { DOCUMENT } from '@angular/common';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { FormsModule, NgForm } from '@angular/forms';
 import { Component, HostListener, OnDestroy, inject } from '@angular/core';
 import { Language, ParkCard, PageKey, SiteTranslation, translations } from './translations';
 
 @Component({
   selector: 'app-root',
   standalone: true,
+  imports: [FormsModule],
   host: { '[class.lang-mr]': "language === 'mr'" },
   template: `
     <a class="skip" href="#main-content">{{ copy.skip }}</a>
@@ -80,15 +81,60 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
             @if (selectedBookingPackage) { <p>{{ language === 'mr' ? 'निवडलेले पॅकेज:' : 'Selected package:' }} <strong>{{ selectedBookingPackage }}</strong></p> }
           </div>
           <div class="booking-form-wrap">
-            @if (googleFormEmbedUrl) {
-              <iframe class="booking-form" [src]="safeGoogleFormUrl" [title]="language === 'mr' ? 'बावडेकर वॉटर पार्क बुकिंग फॉर्म' : 'Bavadekar Water Park booking form'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            } @else {
-              <div class="booking-form-placeholder">
-                <span aria-hidden="true">▦</span>
-                <h2>{{ language === 'mr' ? 'Google फॉर्म कनेक्ट करा' : 'Connect your Google Form' }}</h2>
-                <p>{{ language === 'mr' ? 'बुकिंग प्रतिसाद मिळवण्यासाठी तुमचा Google Form embed URL लावा.' : 'Add your Google Form embed URL to collect booking responses.' }}</p>
-                <button type="button" (click)="goHome($event, menuDialog)">{{ language === 'mr' ? 'मुख्यपृष्ठावर जा' : 'Back to the park' }}</button>
+            @if (bookingSuccess) {
+              <div class="booking-success">
+                <span aria-hidden="true">✓</span>
+                <h2>{{ language === 'mr' ? 'बुकिंग मिळाली!' : 'Booking received!' }}</h2>
+                <p>{{ language === 'mr' ? 'तुमची बुकिंग तपासली जाईल आणि WhatsApp/फोनवर माहिती दिली जाईल.' : 'Your booking has been recorded and will be confirmed by WhatsApp or phone.' }}</p>
+                <button type="button" (click)="resetBooking()">{{ language === 'mr' ? 'नवीन बुकिंग' : 'Make another booking' }}</button>
               </div>
+            } @else {
+              <div class="booking-progress"><span [class.active]="bookingStep === 1">1</span><i [class.active]="bookingStep === 2"></i><span [class.active]="bookingStep === 2">2</span><strong>{{ bookingStep === 1 ? (language === 'mr' ? 'Fill Details' : 'Fill Details') : (language === 'mr' ? 'पेमेंट पद्धत' : 'Payment Mode') }}</strong></div>
+
+              @if (bookingStep === 1) {
+                <form class="booking-form" #detailsForm="ngForm" (ngSubmit)="goToPayment(detailsForm)">
+                  <div class="booking-package-card">
+                    <div><small>{{ language === 'mr' ? 'निवडलेले पॅकेज' : 'Selected package' }}</small><strong>{{ selectedBookingPackage }}</strong><span>{{ selectedBookingPackageCard?.description }}</span></div>
+                    <b>{{ selectedPackagePriceLabel }}</b>
+                  </div>
+
+                  <div class="booking-grid">
+                    <label class="booking-field"><span>{{ language === 'mr' ? 'भेटीची तारीख *' : 'Visit Date *' }}</span><input type="date" name="visitDate" [(ngModel)]="visitDate" [min]="minimumVisitDate" required></label>
+                    @if (isGeneralPackage) {
+                      <div class="booking-counts">
+                        <label class="booking-field"><span>{{ language === 'mr' ? 'प्रौढ *' : 'Adults *' }}</span><div class="stepper"><button type="button" (click)="changeCount('adults', -1)" [disabled]="adults < 1">−</button><input type="number" name="adults" [(ngModel)]="adults" min="1" required><button type="button" (click)="changeCount('adults', 1)">+</button></div></label>
+                        <label class="booking-field"><span>{{ language === 'mr' ? 'मुले' : 'Children' }}</span><div class="stepper"><button type="button" (click)="changeCount('children', -1)" [disabled]="children < 1">−</button><input type="number" name="children" [(ngModel)]="children" min="0"><button type="button" (click)="changeCount('children', 1)">+</button></div></label>
+                      </div>
+                    } @else {
+                      <label class="booking-field"><span>{{ language === 'mr' ? 'एकूण पाहुणे *' : 'Number of Guests *' }}</span><div class="stepper"><button type="button" (click)="changeCount('guests', -1)" [disabled]="guests < 1">−</button><input type="number" name="guests" [(ngModel)]="guests" min="1" required><button type="button" (click)="changeCount('guests', 1)">+</button></div></label>
+                    }
+                  </div>
+
+                  <div class="booking-section"><h3>{{ language === 'mr' ? 'वैयक्तिक माहिती' : 'Personal Information' }}</h3>
+                    <div class="booking-grid"><label class="booking-field"><span>{{ language === 'mr' ? 'पूर्ण नाव *' : 'Full Name *' }}</span><input type="text" name="fullName" [(ngModel)]="fullName" [placeholder]="language === 'mr' ? 'तुमचे पूर्ण नाव' : 'Enter your full name'" required></label>
+                    <label class="booking-field"><span>{{ language === 'mr' ? 'मोबाइल नंबर *' : 'Phone Number *' }}</span><input type="tel" name="phone" [(ngModel)]="phone" [placeholder]="language === 'mr' ? 'तुमचा मोबाइल नंबर' : 'Enter your mobile number'" pattern="[0-9]{10}" required></label>
+                    <label class="booking-field"><span>{{ language === 'mr' ? 'ईमेल (पर्यायी)' : 'Email Address (Optional)' }}</span><input type="email" name="email" [(ngModel)]="email" [placeholder]="language === 'mr' ? 'तुमचा ईमेल पत्ता' : 'Enter your email address'" ></label></div>
+                  </div>
+
+                  <aside class="booking-summary"><div><h3>{{ language === 'mr' ? 'बुकिंग सारांश' : 'Booking Summary' }}</h3><p><span>{{ language === 'mr' ? 'एकूण पाहुणे' : 'Total Guests' }}</span><strong>{{ totalGuests }}</strong></p><p><span>{{ language === 'mr' ? 'भेटीची तारीख' : 'Visit Date' }}</span><strong>{{ visitDate || (language === 'mr' ? 'न निवडलेले' : 'Not selected') }}</strong></p><p><span>{{ language === 'mr' ? 'पॅकेज' : 'Package' }}</span><strong>{{ selectedBookingPackage }}</strong></p></div><div class="booking-total"><small>{{ language === 'mr' ? 'एकूण रक्कम' : 'Total Amount' }}</small><strong>₹{{ bookingTotal }}</strong><span>{{ language === 'mr' ? 'सर्व समाविष्ट' : 'All inclusive' }}</span></div></aside>
+                  <button class="booking-next" type="submit">{{ language === 'mr' ? 'पेमेंटवर जा' : 'Continue to Payment' }} <span aria-hidden="true">→</span></button>
+                </form>
+              } @else {
+                <div class="booking-payment">
+                  <div class="booking-section"><h3>{{ language === 'mr' ? 'पेमेंट पद्धत निवडा' : 'Select Payment Mode' }}</h3>
+                    <div class="payment-options"><label [class.selected]="paymentMode === 'offline'"><input type="radio" name="paymentMode" value="offline" [(ngModel)]="paymentMode"><span>🏪</span><strong>{{ language === 'mr' ? 'ऑफलाइन पेमेंट' : 'Offline Payment' }}</strong><small>{{ language === 'mr' ? 'पार्कात भेट देऊन थेट भरा' : 'Pay directly at the park' }}</small></label>
+                    <label [class.selected]="paymentMode === 'online'"><input type="radio" name="paymentMode" value="online" [(ngModel)]="paymentMode"><span>📱</span><strong>{{ language === 'mr' ? 'ऑनलाइन पेमेंट' : 'Online Payment' }}</strong><small>{{ language === 'mr' ? 'UPI वापरून भरा' : 'Pay securely with UPI' }}</small></label></div>
+                  </div>
+
+                  @if (paymentMode === 'online') {
+                    <div class="online-payment"><div class="upi-details"><h3>{{ language === 'mr' ? 'UPI पेमेंट' : 'UPI Payment' }}</h3><p><strong>UPI ID:</strong> <code>{{ upiId }}</code></p><p class="upi-amount">₹{{ bookingTotal }}</p><a [href]="upiPaymentLink" target="_blank" rel="noopener">{{ language === 'mr' ? 'UPI App उघडा' : 'Open UPI App' }}</a></div>
+                    <label class="screenshot-upload"><span>{{ language === 'mr' ? 'पेमेंट स्क्रीनशॉट अपलोड करा *' : 'Upload Payment Screenshot *' }}</span><input type="file" accept="image/*" (change)="onPaymentScreenshotChange($event)" required><small>{{ screenshotName || (language === 'mr' ? 'JPG किंवा PNG निवडा' : 'Choose JPG or PNG') }}</small></label></div>
+                  }
+
+                  <aside class="booking-summary"><div><h3>{{ language === 'mr' ? 'बुकिंग सारांश' : 'Booking Summary' }}</h3><p><span>{{ language === 'mr' ? 'एकूण पाहुणे' : 'Total Guests' }}</span><strong>{{ totalGuests }}</strong></p><p><span>{{ language === 'mr' ? 'भेटीची तारीख' : 'Visit Date' }}</span><strong>{{ visitDate }}</strong></p><p><span>{{ language === 'mr' ? 'पॅकेज' : 'Package' }}</span><strong>{{ selectedBookingPackage }}</strong></p></div><div class="booking-total"><small>{{ language === 'mr' ? 'एकूण रक्कम' : 'Total Amount' }}</small><strong>₹{{ bookingTotal }}</strong><span>{{ language === 'mr' ? 'सर्व समाविष्ट' : 'All inclusive' }}</span></div></aside>
+                  <div class="booking-actions"><button type="button" class="booking-back" (click)="bookingStep = 1">← {{ language === 'mr' ? 'मागे' : 'Back' }}</button><button type="button" class="booking-next" [disabled]="paymentMode === 'online' && !paymentScreenshot" (click)="submitBooking()">{{ language === 'mr' ? 'बुकिंग सबमिट करा' : 'Submit Booking' }} <span aria-hidden="true">→</span></button></div>
+                </div>
+              }
             }
           </div>
         </section>
@@ -251,12 +297,23 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
 })
 export class AppComponent implements OnDestroy {
   private readonly document = inject(DOCUMENT);
-  private readonly sanitizer = inject(DomSanitizer);
-  readonly googleFormEmbedUrl = '';
   menuOpen = false;
   packageDialogOpen = false;
   selectedPackage: ParkCard | null = null;
   selectedBookingPackage = '';
+  bookingStep = 1;
+  bookingSuccess = false;
+  paymentMode: 'offline' | 'online' | '' = '';
+  visitDate = '';
+  adults = 1;
+  children = 0;
+  guests = 1;
+  fullName = '';
+  phone = '';
+  email = '';
+  paymentScreenshot: File | null = null;
+  screenshotName = '';
+  readonly upiId = '9021553797@upi';
   language: Language = 'en';
   activePage: 'home' | 'booking' | PageKey = 'home';
   activeSlide = 0;
@@ -284,8 +341,40 @@ export class AppComponent implements OnDestroy {
     },
   ];
 
-  get safeGoogleFormUrl(): SafeResourceUrl | null {
-    return this.googleFormEmbedUrl ? this.sanitizer.bypassSecurityTrustResourceUrl(this.googleFormEmbedUrl) : null;
+  get selectedBookingPackageCard(): ParkCard | undefined {
+    return this.pages.tickets.cards.find((card) => card.title === this.selectedBookingPackage);
+  }
+
+  get isGeneralPackage(): boolean {
+    return /GENERAL|सामान्य/.test(this.selectedBookingPackage);
+  }
+
+  get minimumVisitDate(): string {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  get totalGuests(): number {
+    return this.isGeneralPackage ? this.adults + this.children : this.guests;
+  }
+
+  get selectedPackagePriceLabel(): string {
+    const card = this.selectedBookingPackageCard;
+    return card?.badge === 'Water Park' || card?.badge === 'वॉटर पार्क' ? '₹500' : card?.prices?.[0]?.amount || '';
+  }
+
+  get bookingTotal(): number {
+    if (this.isGeneralPackage) return (this.adults * 1000) + (this.children * 600);
+    if (/HALF DAY|अर्ध-दिवस/.test(this.selectedBookingPackage)) return this.guests * 500;
+    return this.guests * 550;
+  }
+
+  get upiPaymentLink(): string {
+    const data = `upi://pay?pa=${encodeURIComponent(this.upiId)}&pn=${encodeURIComponent('Bavadekar Water Park')}&am=${this.bookingTotal}&cu=INR`;
+    return data;
   }
 
   get copy(): SiteTranslation {
@@ -395,9 +484,82 @@ export class AppComponent implements OnDestroy {
 
   openBooking(packageTitle: string): void {
     this.selectedBookingPackage = packageTitle;
+    this.resetBooking();
     this.activePage = 'booking';
     window.history.pushState({ page: 'booking' }, '', '#booking');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  resetBooking(): void {
+    this.bookingStep = 1;
+    this.bookingSuccess = false;
+    this.paymentMode = '';
+    this.visitDate = '';
+    this.adults = 1;
+    this.children = 0;
+    this.guests = 1;
+    this.fullName = '';
+    this.phone = '';
+    this.email = '';
+    this.paymentScreenshot = null;
+    this.screenshotName = '';
+  }
+
+  changeCount(field: 'adults' | 'children' | 'guests', change: number): void {
+    if (field === 'adults') this.adults = Math.max(1, this.adults + change);
+    if (field === 'children') this.children = Math.max(0, this.children + change);
+    if (field === 'guests') this.guests = Math.max(1, this.guests + change);
+  }
+
+  goToPayment(form: NgForm): void {
+    if (form.valid) this.bookingStep = 2;
+  }
+
+  onPaymentScreenshotChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] || null;
+    this.paymentScreenshot = file;
+    this.screenshotName = file?.name || '';
+  }
+
+  async submitBooking(): Promise<void> {
+    if (this.paymentMode === 'online' && !this.paymentScreenshot) return;
+
+    const booking = {
+      id: `BWP-${Date.now().toString().slice(-8)}`,
+      packageName: this.selectedBookingPackage,
+      visitDate: this.visitDate,
+      adults: this.isGeneralPackage ? this.adults : 0,
+      children: this.isGeneralPackage ? this.children : 0,
+      guests: this.totalGuests,
+      fullName: this.fullName,
+      phone: this.phone,
+      email: this.email,
+      paymentMode: this.paymentMode,
+      paymentScreenshotName: this.screenshotName,
+      totalAmount: this.bookingTotal,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
+      const stored = JSON.parse(localStorage.getItem('bavadekar-bookings') || '[]') as typeof booking[];
+      stored.push(booking);
+      localStorage.setItem('bavadekar-bookings', JSON.stringify(stored));
+    } catch {
+      // The success state still confirms the form submission attempt in the current browser session.
+    }
+
+    if (this.paymentMode === 'online' && this.paymentScreenshot) {
+      const message = `Payment screenshot for ${this.selectedBookingPackage}\nName: ${this.fullName}\nMobile: ${this.phone}\nDate: ${this.visitDate}\nAmount: ₹${this.bookingTotal}\nBooking ID: ${booking.id}`;
+      if (navigator.share && navigator.canShare?.({ files: [this.paymentScreenshot] })) {
+        try { await navigator.share({ text: message, files: [this.paymentScreenshot] }); } catch { /* User cancelled sharing. */ }
+      } else {
+        window.open(`https://wa.me/919021553797?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    this.bookingSuccess = true;
   }
 
   openPage(page: PageKey, event: Event, dialog: HTMLDialogElement): void {

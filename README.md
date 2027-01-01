@@ -9,4 +9,4 @@ A responsive single-page water park website built with Angular and TypeScript. I
 3. Start the development server with `npm start` and open the local address printed in the terminal.
 4. Create a production build with `npm run build`.
 
-The ticket buttons navigate to the dedicated booking page. Set `googleFormEmbedUrl` in `src/app/app.component.ts` to a Google Form embed URL such as `https://docs.google.com/forms/d/e/FORM_ID/viewform?embedded=true`; the responses will then be collected in that Google Form.
+The ticket buttons navigate to the dedicated two-step booking page. Bookings are currently saved in browser local storage for this demo; connect the `submitBooking()` method to a backend database or Google Apps Script before production use.
