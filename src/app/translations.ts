@@ -120,7 +120,7 @@ export const translations: Record<Language, SiteTranslation> = {
     languageLabel: 'Choose language',
     pageBannerAlt: 'Water slides and pools at a sunny water park',
     menuItems: {
-      about: 'About Park', rides: 'Rides', tickets: 'Tickets and Offers', timings: 'Rides Timings',
+      about: 'About Park', rides: 'Rides', tickets: 'Book Your Slot', timings: 'Rides Timings',
       food: 'Foods & Beverages', facilities: 'Guest Facilities', water: 'Chlorinated Water', directions: 'How to reach', faq: 'FAQ',
     },
     slides: [
@@ -251,7 +251,7 @@ export const translations: Record<Language, SiteTranslation> = {
     languageLabel: 'भाषा निवडा',
     pageBannerAlt: 'उन्हात चमकणाऱ्या वॉटर पार्कमधील स्लाइड्स आणि पूल',
     menuItems: {
-      about: 'उद्यानाबद्दल', rides: 'राइड्स', tickets: 'तिकीट आणि ऑफर्स', timings: 'राइड्सच्या वेळा',
+      about: 'उद्यानाबद्दल', rides: 'राइड्स', tickets: 'तुमची स्लॉट बुक करा', timings: 'राइड्सच्या वेळा',
       food: 'खाद्यपदार्थ आणि पेये', facilities: 'अतिथी सुविधा', water: 'क्लोरीनयुक्त पाणी', directions: 'कसे याल', faq: 'सामान्य प्रश्न',
     },
     slides: [
