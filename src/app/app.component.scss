@@ -144,7 +144,45 @@
 .package-card:nth-child(2) .package-card__book { background: #f2b51f; color: #263f50; }
 .package-card:nth-child(2) .package-card__book:hover { background: #ffd45c; }
 .package-card:nth-child(3) .package-card__book { background: #df7047; }
-.package-card:nth-child(3) .package-card__book:hover { background: #ef865e; }
+.package-card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.package-card__details { min-height: 46px; border: 1px solid #31566f; border-radius: 7px; background: white; color: #31566f; font-size: 11px; font-weight: 700; transition: background .2s, color .2s, transform .2s; }
+.package-card__details:hover { background: #eef4f7; transform: translateY(-2px); }
+.package-card__actions .package-card__book { margin-top: 0; }
+.package-dialog { width: min(900px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); height: auto; margin: auto; padding: 0; border: 0; border-radius: 10px; color: var(--ink); background: white; overflow: hidden; box-shadow: 0 24px 70px #00243d45; }
+.package-dialog::backdrop { background: #021d3e88; backdrop-filter: blur(3px); }
+.package-dialog__panel { max-height: calc(100dvh - 32px); overflow: hidden; }
+.package-dialog__top { position: relative; height: 210px; overflow: hidden; background: #075b83; }
+.package-dialog__top img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.package-dialog__top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #06304b14 20%, #06304bf2 100%); }
+.package-dialog__title { position: absolute; z-index: 2; left: 24px; bottom: 18px; color: white; }
+.package-dialog__title span { display: inline-block; margin-bottom: 7px; padding: 5px 9px; border-radius: 30px; background: var(--yellow); color: var(--ink); font-size: 9px; font-weight: 800; }
+.package-dialog__title h2 { margin: 0; font-size: 30px; line-height: 1.05; }
+.package-dialog__close { position: absolute; z-index: 3; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #ffffffed; color: var(--ink); font-size: 29px; line-height: 1; }
+.package-dialog__body { max-height: calc(100dvh - 242px); display: grid; grid-template-columns: minmax(0, 1fr) 250px; overflow: hidden; }
+.package-dialog__main { overflow-y: auto; padding: 22px 24px 30px; }
+.dialog-section { padding: 0 0 17px; border-bottom: 1px solid #e5ecee; }
+.dialog-section + .dialog-section { padding-top: 16px; }
+.dialog-section:last-child { border-bottom: 0; }
+.dialog-section h3 { margin: 0 0 10px; color: #31566f; font-size: 14px; }
+.dialog-section p, .dialog-section li { color: #557080; font-size: 12px; line-height: 1.65; }
+.dialog-section dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.dialog-section dl div { padding: 10px; border: 1px solid #e1e8ea; border-radius: 7px; background: #f8fbfb; }
+.dialog-section dt { color: #7a8d98; font-size: 9px; }
+.dialog-section dd { margin: 4px 0 0; color: #31566f; font-size: 11px; font-weight: 800; }
+.dialog-checklist, .dialog-important ul { margin: 0; padding: 0; list-style: none; }
+.dialog-checklist li, .dialog-important li { position: relative; margin: 5px 0; padding-left: 14px; }
+.dialog-checklist li::before { content: '✓'; position: absolute; left: 0; color: #4c9b65; font-weight: 800; }
+.dialog-important li::before { content: '•'; position: absolute; left: 2px; color: #df7047; }
+.dialog-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.dialog-pills span { padding: 6px 9px; border-radius: 30px; background: #edf1ff; color: #4a67df; font-size: 10px; font-weight: 700; }
+.dialog-contact p { display: flex; gap: 7px; align-items: flex-start; margin: 7px 0; }
+.package-dialog__prices { display: flex; flex-direction: column; gap: 8px; padding: 20px 18px; border-left: 1px solid #e5ecee; background: #f8fbfb; overflow-y: auto; }
+.package-dialog__prices h3 { margin: 0 0 4px; color: #31566f; font-size: 13px; }
+.package-dialog__prices > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; padding: 8px 10px; border: 1px solid #e1e8ea; border-radius: 7px; background: white; }
+.package-dialog__prices span { color: #31566f; font-size: 10px; font-weight: 800; }
+.package-dialog__prices small { display: block; margin-top: 3px; color: #7a8d98; font-size: 8px; }
+.package-dialog__prices strong { color: #4a67df; font-size: 13px; }
+.package-dialog__prices a { min-height: 44px; display: grid; place-items: center; margin-top: auto; border-radius: 7px; background: #31566f; color: white; font-size: 10px; text-align: center; }
 .info-card { position: relative; min-height: 205px; padding: 25px; border-radius: 22px; background: var(--pale); }
 .info-card__number { display: block; margin-bottom: 17px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .info-card h3 { margin: 0 0 7px; font: 650 24px/1.15 Fredoka, 'Trebuchet MS', sans-serif; }
@@ -205,6 +243,17 @@
   .hero__hint span { width: 42px; height: 42px; font-size: 17px; }
   .wrap { padding: 55px var(--edge) 65px; }
   .feature-grid, .content-grid, .ride-grid, .package-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 30px; }
+  .package-card__actions { grid-template-columns: 1fr 1fr; }
+  .package-dialog { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
+  .package-dialog__panel { max-height: calc(100dvh - 20px); }
+  .package-dialog__top { height: 170px; }
+  .package-dialog__title { left: 16px; bottom: 14px; }
+  .package-dialog__title h2 { font-size: 23px; }
+  .package-dialog__body { max-height: calc(100dvh - 190px); grid-template-columns: 1fr; overflow-y: auto; }
+  .package-dialog__main { overflow: visible; padding: 18px 16px 20px; }
+  .package-dialog__prices { border-left: 0; border-top: 1px solid #e5ecee; overflow: visible; }
+  .package-dialog__prices a { margin-top: 8px; }
+  .dialog-section dl { grid-template-columns: 1fr; }
   .ride-card__image { height: 220px; }
   .ride-card__copy { min-height: 0; }
   .feature-card { min-height: 185px; }

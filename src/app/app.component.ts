@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, HostListener, OnDestroy, inject } from '@angular/core';
-import { Language, PageKey, SiteTranslation, translations } from './translations';
+import { Language, ParkCard, PageKey, SiteTranslation, translations } from './translations';
 
 @Component({
   selector: 'app-root',
@@ -35,6 +35,39 @@ import { Language, PageKey, SiteTranslation, translations } from './translations
           }
         </nav>
       </section>
+    </dialog>
+
+    <dialog #packageDialog class="package-dialog" (close)="packageDialogOpen = false" (click)="closePackageOnBackdrop($event, packageDialog)" [attr.aria-labelledby]="'package-dialog-title'">
+      @if (selectedPackage) {
+        <article class="package-dialog__panel">
+          <div class="package-dialog__top">
+            @if (selectedPackage.image) { <img [src]="selectedPackage.image" [alt]="selectedPackage.imageAlt || selectedPackage.title"> }
+            <div class="package-dialog__title"><span>{{ selectedPackage.badge }}</span><h2 id="package-dialog-title">{{ selectedPackage.title }}</h2></div>
+            <button type="button" class="package-dialog__close" (click)="closePackageDetails(packageDialog)" [attr.aria-label]="language === 'mr' ? 'तपशील बंद करा' : 'Close package details'">×</button>
+          </div>
+          <div class="package-dialog__body">
+            <div class="package-dialog__main">
+              <section class="dialog-section"><h3>{{ language === 'mr' ? 'पॅकेज माहिती' : 'Package Information' }}</h3>
+                <dl>
+                  <div><dt>{{ language === 'mr' ? 'कालावधी' : 'Duration' }}</dt><dd>{{ selectedPackage.duration }}</dd></div>
+                  @if (selectedPackage.categoryCount) { <div><dt>{{ language === 'mr' ? 'वर्ग' : 'Category' }}</dt><dd>{{ selectedPackage.categoryCount }}</dd></div> }
+                  @if (selectedPackage.maxCapacity) { <div><dt>{{ language === 'mr' ? 'जास्तीत जास्त क्षमता' : 'Max Capacity' }}</dt><dd>{{ selectedPackage.maxCapacity }}</dd></div> }
+                </dl>
+              </section>
+              @if (selectedPackage.descriptionLong) { <section class="dialog-section"><h3>{{ language === 'mr' ? 'वर्णन' : 'Description' }}</h3><p>{{ selectedPackage.descriptionLong }}</p></section> }
+              @if (selectedPackage.included?.length) { <section class="dialog-section"><h3>{{ language === 'mr' ? 'पॅकेजमध्ये काय आहे?' : "What's Included" }}</h3><ul class="dialog-checklist">@for (item of selectedPackage.included; track item) { <li>{{ item }}</li> }</ul></section> }
+              @if (selectedPackage.timings?.length) { <section class="dialog-section"><h3>{{ language === 'mr' ? 'उपलब्ध वेळा' : 'Available Timings' }}</h3><div class="dialog-pills">@for (timing of selectedPackage.timings; track timing) { <span>{{ timing }}</span> }</div></section> }
+              @if (selectedPackage.features?.length) { <section class="dialog-section"><h3>{{ language === 'mr' ? 'मुख्य वैशिष्ट्ये' : 'Key Features' }}</h3><div class="dialog-pills">@for (feature of selectedPackage.features; track feature) { <span>{{ feature }}</span> }</div></section> }
+              @if (selectedPackage.important?.length) { <section class="dialog-section dialog-important"><h3>{{ language === 'mr' ? 'महत्त्वाची माहिती' : 'Important Information' }}</h3><ul>@for (item of selectedPackage.important; track item) { <li>{{ item }}</li> }</ul></section> }
+              @if (selectedPackage.about) { <section class="dialog-section"><h3>{{ language === 'mr' ? 'पार्काबद्दल' : 'About Bavadekar Water Park' }}</h3><p>{{ selectedPackage.about }}</p></section> }
+              @if (selectedPackage.address || selectedPackage.contact) { <section class="dialog-section dialog-contact"><h3>{{ language === 'mr' ? 'स्थान आणि संपर्क' : 'Location & Contact' }}</h3>@if (selectedPackage.address) { <p><span aria-hidden="true">⌖</span>{{ selectedPackage.address }}</p>}@if (selectedPackage.contact) { <p><span aria-hidden="true">☎</span>{{ selectedPackage.contact }}</p>}</section> }
+            </div>
+            @if (selectedPackage.prices?.length) {
+              <aside class="package-dialog__prices"><h3>{{ language === 'mr' ? 'किंमत वर्ग' : 'Price Categories' }}</h3>@for (price of selectedPackage.prices; track price.label) { <div><span>{{ price.label }}<small>{{ price.note }}</small></span><strong>{{ price.amount }}</strong></div> }<a [href]="'mailto:hello@bavadekar.example?subject=' + selectedPackage.title">{{ language === 'mr' ? 'पॅकेज बुक करा' : 'Select Category & Book Now' }}</a></aside>
+            }
+          </div>
+        </article>
+      }
     </dialog>
 
     <main id="main-content">
@@ -167,7 +200,10 @@ import { Language, PageKey, SiteTranslation, translations } from './translations
                       @if (package.features?.length) {
                         <div class="package-card__section"><h4>{{ language === 'mr' ? 'मुख्य वैशिष्ट्ये' : 'Key Features' }}</h4><div class="package-card__features">@for (feature of package.features; track feature) { <span>{{ feature }}</span> }</div></div>
                       }
-                      <a class="package-card__book" [href]="'mailto:hello@bavadekar.example?subject=' + package.title" type="button">{{ language === 'mr' ? 'बुक करा' : 'Book Now' }} <span aria-hidden="true">↗</span></a>
+                      <div class="package-card__actions">
+                        <button class="package-card__details" type="button" (click)="openPackageDetails(package, packageDialog)">{{ language === 'mr' ? 'तपशील पाहा' : 'View Details' }}</button>
+                        <a class="package-card__book" [href]="'mailto:hello@bavadekar.example?subject=' + package.title">{{ language === 'mr' ? 'बुक करा' : 'Book Now' }} <span aria-hidden="true">↗</span></a>
+                      </div>
                     </div>
                   </article>
                 }
@@ -195,6 +231,8 @@ import { Language, PageKey, SiteTranslation, translations } from './translations
 export class AppComponent implements OnDestroy {
   private readonly document = inject(DOCUMENT);
   menuOpen = false;
+  packageDialogOpen = false;
+  selectedPackage: ParkCard | null = null;
   language: Language = 'en';
   activePage: 'home' | PageKey = 'home';
   activeSlide = 0;
@@ -310,6 +348,21 @@ export class AppComponent implements OnDestroy {
 
   closeOnBackdrop(event: MouseEvent, dialog: HTMLDialogElement): void {
     if (event.target === dialog) this.closeMenu(dialog);
+  }
+
+  openPackageDetails(packageCard: ParkCard, dialog: HTMLDialogElement): void {
+    this.selectedPackage = packageCard;
+    this.packageDialogOpen = true;
+    dialog.showModal();
+  }
+
+  closePackageDetails(dialog: HTMLDialogElement): void {
+    dialog.close();
+    this.packageDialogOpen = false;
+  }
+
+  closePackageOnBackdrop(event: MouseEvent, dialog: HTMLDialogElement): void {
+    if (event.target === dialog) this.closePackageDetails(dialog);
   }
 
   openPage(page: PageKey, event: Event, dialog: HTMLDialogElement): void {
