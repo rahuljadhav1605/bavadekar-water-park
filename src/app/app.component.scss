@@ -110,12 +110,18 @@
 .ride-card__copy h3 { margin: 0 0 7px; color: var(--ink); font: 650 24px/1.15 Fredoka, 'Trebuchet MS', 'Nirmala UI', sans-serif; }
 .ride-card__copy p { margin: 0; color: #355a73; font-size: 14px; line-height: 1.7; }
 .ride-card__copy small { display: block; margin-top: 12px; color: var(--blue); font-size: 12px; font-weight: 700; }
-.package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.package-card { overflow: hidden; border: 1px solid #e1e8ea; border-radius: 16px; background: white; box-shadow: 0 10px 28px #003f6612; }
-.package-card__header { min-height: 70px; display: grid; place-items: center; background: #4a67df; color: white; }
-.package-card__header span { font-size: 13px; font-weight: 800; letter-spacing: .04em; }
-.package-card__body { padding: 20px; }
-.package-card__body h3 { margin: 0 0 12px; color: #4a67df; text-align: center; font: 750 20px/1.2 Fredoka, 'Trebuchet MS', 'Nirmala UI', sans-serif; }
+.package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.package-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dce8ea; border-radius: 10px; background: white; box-shadow: 0 12px 34px #003f6614; transition: transform .22s, box-shadow .22s; }
+.package-card:hover { transform: translateY(-5px); box-shadow: 0 18px 42px #003f6622; }
+.package-card:nth-child(1) { border-top: 5px solid #4a67df; }
+.package-card:nth-child(2) { border-top: 5px solid #f2b51f; }
+.package-card:nth-child(3) { border-top: 5px solid #f28a5b; }
+.package-card__header { min-height: 68px; display: grid; place-items: center; background: linear-gradient(135deg, #edf2ff, #f8fbff); color: #31566f; border-bottom: 1px solid #e5ecee; }
+.package-card:nth-child(2) .package-card__header { background: linear-gradient(135deg, #fff6cf, #fffdf3); }
+.package-card:nth-child(3) .package-card__header { background: linear-gradient(135deg, #fff0e7, #fffaf7); }
+.package-card__header span { padding: 7px 12px; border: 1px solid #cfdae0; border-radius: 30px; background: white; font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+.package-card__body { flex: 1; display: flex; flex-direction: column; padding: 20px; }
+.package-card__body h3 { margin: 0 0 12px; color: #31566f; text-align: center; font: 750 20px/1.2 Fredoka, 'Trebuchet MS', 'Nirmala UI', sans-serif; }
 .package-card__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
 .package-card__meta p { margin: 0; display: flex; align-items: center; gap: 6px; color: #587080; font-size: 11px; }
 .package-card__meta p span { color: #5d7381; }
@@ -133,8 +139,12 @@
 .package-card__timings { display: flex; flex-wrap: wrap; gap: 5px; }
 .package-card__timings span, .package-card__features span { display: inline-flex; padding: 5px 8px; border-radius: 20px; background: #edf1ff; color: #4a67df; font-size: 9px; font-weight: 700; }
 .package-card__features { display: flex; flex-wrap: wrap; gap: 5px; }
-.package-card__book { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; border-radius: 7px; background: #4a67df; color: white; font-size: 11px; }
-.package-card:nth-child(2) .package-card__book { background: #eef2ff; color: #4a67df; border: 1px solid #4a67df; }
+.package-card__book { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: auto; border-radius: 7px; background: #31566f; color: white; font-size: 12px; transition: background .2s, transform .2s; }
+.package-card__book:hover { background: #4a67df; transform: translateY(-2px); }
+.package-card:nth-child(2) .package-card__book { background: #f2b51f; color: #263f50; }
+.package-card:nth-child(2) .package-card__book:hover { background: #ffd45c; }
+.package-card:nth-child(3) .package-card__book { background: #df7047; }
+.package-card:nth-child(3) .package-card__book:hover { background: #ef865e; }
 .info-card { position: relative; min-height: 205px; padding: 25px; border-radius: 22px; background: var(--pale); }
 .info-card__number { display: block; margin-bottom: 17px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .info-card h3 { margin: 0 0 7px; font: 650 24px/1.15 Fredoka, 'Trebuchet MS', sans-serif; }
