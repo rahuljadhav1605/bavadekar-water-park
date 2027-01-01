@@ -9,4 +9,22 @@ A responsive single-page water park website built with Angular and TypeScript. I
 3. Start the development server with `npm start` and open the local address printed in the terminal.
 4. Create a production build with `npm run build`.
 
-The ticket buttons navigate to the dedicated two-step booking page. Bookings are currently saved in browser local storage for this demo; connect the `submitBooking()` method to a backend database or Google Apps Script before production use.
+The ticket buttons navigate to a dedicated two-step booking page with guest details, package-aware pricing, offline/online payment choices, UPI payment support, optional screenshot attachment, and a booking confirmation ID.
+
+## Project Documentation
+
+Complete project, technology, architecture, Supabase, setup, and run documentation:
+
+- [Project Documentation](docs/PROJECT_DOCUMENTATION.md)
+
+## Separate Admin App
+
+A separate Angular admin application is stored outside this public repository at `c:\Bavadekar-Admin`. It uses Supabase authentication and displays booking records, payment modes, statuses, and screenshot links.
+
+```powershell
+Set-Location C:\Bavadekar-Admin
+npm install
+npm start
+```
+
+The admin app runs on `http://127.0.0.1:4300`. Supabase setup SQL is available in `src/app/setup.sql`.
