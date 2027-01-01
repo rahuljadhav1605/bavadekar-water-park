@@ -99,7 +99,7 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                   </div>
 
                   <div class="booking-grid">
-                    <label class="booking-field"><span>{{ language === 'mr' ? 'भेटीची तारीख *' : 'Visit Date *' }}</span><input type="date" name="visitDate" [(ngModel)]="visitDate" [min]="minimumVisitDate" required></label>
+                    <label class="booking-field" [class.invalid]="detailsSubmitted && !visitDate"><span>{{ language === 'mr' ? 'भेटीची तारीख *' : 'Visit Date *' }}</span><input type="date" name="visitDate" [(ngModel)]="visitDate" [min]="minimumVisitDate" required>@if (detailsSubmitted && !visitDate) { <small class="field-error">{{ language === 'mr' ? 'कृपया भेटीची तारीख निवडा.' : 'Please select a visit date.' }}</small> }</label>
                     @if (isGeneralPackage) {
                       <div class="booking-counts">
                         <label class="booking-field"><span>{{ language === 'mr' ? 'प्रौढ *' : 'Adults *' }}</span><div class="stepper"><button type="button" (click)="changeCount('adults', -1)" [disabled]="adults < 1">−</button><input type="number" name="adults" [(ngModel)]="adults" min="1" required><button type="button" (click)="changeCount('adults', 1)">+</button></div></label>
@@ -112,8 +112,8 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                       </div>
                     } @else if (isSchoolPackage) {
                       <div class="booking-school">
-                        <label class="booking-field"><span>{{ language === 'mr' ? 'किंमत वर्ग निवडा *' : 'Select Price Category *' }}</span><select name="schoolCategory" [(ngModel)]="schoolCategory" (ngModelChange)="updateSchoolCategory()" required><option value="" disabled>{{ language === 'mr' ? 'वर्ग निवडा' : 'Choose category' }}</option>@for (price of selectedBookingPackageCard?.prices || []; track price.label) { <option [value]="price.label">{{ price.label }} — ₹{{ price.amount.replace('₹', '') }}</option> }</select></label>
-                        <label class="booking-field"><span>{{ language === 'mr' ? 'एकूण विद्यार्थी / पाहुणे *' : 'Number of Students / Guests *' }}</span><div class="stepper"><button type="button" (click)="changeCount('guests', -1)" [disabled]="guests < 1">−</button><input type="number" name="guests" [(ngModel)]="guests" min="1" required><button type="button" (click)="changeCount('guests', 1)">+</button></div></label>
+                        <label class="booking-field" [class.invalid]="detailsSubmitted && !schoolCategory"><span>{{ language === 'mr' ? 'किंमत वर्ग निवडा *' : 'Select Price Category *' }}</span><select name="schoolCategory" [(ngModel)]="schoolCategory" (ngModelChange)="updateSchoolCategory()" required><option value="" disabled>{{ language === 'mr' ? 'वर्ग निवडा' : 'Choose category' }}</option>@for (price of selectedBookingPackageCard?.prices || []; track price.label) { <option [value]="price.label">{{ price.label }} — ₹{{ price.amount.replace('₹', '') }}</option> }</select>@if (detailsSubmitted && !schoolCategory) { <small class="field-error">{{ language === 'mr' ? 'कृपया किंमत वर्ग निवडा.' : 'Please select a price category.' }}</small> }</label>
+                        <label class="booking-field" [class.invalid]="detailsSubmitted && guests < 1"><span>{{ language === 'mr' ? 'एकूण विद्यार्थी / पाहुणे *' : 'Number of Students / Guests *' }}</span><div class="stepper"><button type="button" (click)="changeCount('guests', -1)" [disabled]="guests < 1">−</button><input type="number" name="guests" [(ngModel)]="guests" min="1" required><button type="button" (click)="changeCount('guests', 1)">+</button></div>@if (detailsSubmitted && guests < 1) { <small class="field-error">{{ language === 'mr' ? 'किमान १ पाहुणा आवश्यक.' : 'At least 1 guest is required.' }}</small> }</label>
                       </div>
                     } @else {
                       <label class="booking-field"><span>{{ language === 'mr' ? 'एकूण पाहुणे *' : 'Number of Guests *' }}</span><div class="stepper"><button type="button" (click)="changeCount('guests', -1)" [disabled]="guests < 1">−</button><input type="number" name="guests" [(ngModel)]="guests" min="1" required><button type="button" (click)="changeCount('guests', 1)">+</button></div></label>
@@ -121,8 +121,8 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                   </div>
 
                   <div class="booking-section"><h3>{{ language === 'mr' ? 'वैयक्तिक माहिती' : 'Personal Information' }}</h3>
-                    <div class="booking-grid"><label class="booking-field"><span>{{ language === 'mr' ? 'पूर्ण नाव *' : 'Full Name *' }}</span><input type="text" name="fullName" [(ngModel)]="fullName" [placeholder]="language === 'mr' ? 'तुमचे पूर्ण नाव' : 'Enter your full name'" required></label>
-                    <label class="booking-field"><span>{{ language === 'mr' ? 'मोबाइल नंबर *' : 'Phone Number *' }}</span><input type="tel" name="phone" [(ngModel)]="phone" [placeholder]="language === 'mr' ? 'तुमचा मोबाइल नंबर' : 'Enter your mobile number'" pattern="[0-9]{10}" required></label>
+                    <div class="booking-grid"><label class="booking-field" [class.invalid]="detailsSubmitted && !fullName.trim()"><span>{{ language === 'mr' ? 'पूर्ण नाव *' : 'Full Name *' }}</span><input type="text" name="fullName" [(ngModel)]="fullName" [placeholder]="language === 'mr' ? 'तुमचे पूर्ण नाव' : 'Enter your full name'" required>@if (detailsSubmitted && !fullName.trim()) { <small class="field-error">{{ language === 'mr' ? 'पूर्ण नाव आवश्यक आहे.' : 'Full name is required.' }}</small> }</label>
+                    <label class="booking-field" [class.invalid]="detailsSubmitted && !isValidPhone"><span>{{ language === 'mr' ? 'मोबाइल नंबर *' : 'Phone Number *' }}</span><input type="tel" name="phone" [(ngModel)]="phone" [placeholder]="language === 'mr' ? 'तुमचा मोबाइल नंबर' : 'Enter your mobile number'" pattern="[0-9]{10}" required>@if (detailsSubmitted && !isValidPhone) { <small class="field-error">{{ language === 'mr' ? 'वैध १० अंकी मोबाइल नंबर द्या.' : 'Enter a valid 10-digit mobile number.' }}</small> }</label>
                     <label class="booking-field"><span>{{ language === 'mr' ? 'ईमेल (पर्यायी)' : 'Email Address (Optional)' }}</span><input type="email" name="email" [(ngModel)]="email" [placeholder]="language === 'mr' ? 'तुमचा ईमेल पत्ता' : 'Enter your email address'" ></label></div>
                   </div>
 
@@ -132,7 +132,7 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
               } @else {
                 <div class="booking-payment">
                   <div class="booking-section"><h3>{{ language === 'mr' ? 'पेमेंट पद्धत निवडा' : 'Select Payment Mode' }}</h3>
-                    <div class="payment-options"><label [class.selected]="paymentMode === 'offline'"><input type="radio" name="paymentMode" value="offline" [(ngModel)]="paymentMode"><span>🏪</span><strong>{{ language === 'mr' ? 'ऑफलाइन पेमेंट' : 'Offline Payment' }}</strong><small>{{ language === 'mr' ? 'पार्कात भेट देऊन थेट भरा' : 'Pay directly at the park' }}</small></label>
+                    <div class="payment-options" [class.invalid]="paymentSubmitted && !paymentMode"><label [class.selected]="paymentMode === 'offline'"><input type="radio" name="paymentMode" value="offline" [(ngModel)]="paymentMode"><span>🏪</span><strong>{{ language === 'mr' ? 'ऑफलाइन पेमेंट' : 'Offline Payment' }}</strong><small>{{ language === 'mr' ? 'पार्कात भेट देऊन थेट भरा' : 'Pay directly at the park' }}</small></label>
                     <label [class.selected]="paymentMode === 'online'"><input type="radio" name="paymentMode" value="online" [(ngModel)]="paymentMode"><span>📱</span><strong>{{ language === 'mr' ? 'ऑनलाइन पेमेंट' : 'Online Payment' }}</strong><small>{{ language === 'mr' ? 'UPI वापरून भरा' : 'Pay securely with UPI' }}</small></label></div>
                   </div>
 
@@ -153,7 +153,8 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                   }
 
                   <aside class="booking-summary"><div><h3>{{ language === 'mr' ? 'बुकिंग सारांश' : 'Booking Summary' }}</h3><p><span>{{ language === 'mr' ? 'एकूण पाहुणे' : 'Total Guests' }}</span><strong>{{ totalGuests }}</strong></p><p><span>{{ language === 'mr' ? 'भेटीची तारीख' : 'Visit Date' }}</span><strong>{{ visitDate }}</strong></p><p><span>{{ language === 'mr' ? 'पॅकेज' : 'Package' }}</span><strong>{{ selectedBookingPackage }}</strong></p></div><div class="booking-total"><small>{{ language === 'mr' ? 'एकूण रक्कम' : 'Total Amount' }}</small><strong>₹{{ bookingTotal }}</strong><span>{{ language === 'mr' ? 'सर्व समाविष्ट' : 'All inclusive' }}</span></div></aside>
-                  <div class="booking-actions"><button type="button" class="booking-back" (click)="bookingStep = 1">← {{ language === 'mr' ? 'मागे' : 'Back' }}</button><button type="button" class="booking-next" [disabled]="!paymentMode" (click)="submitBooking()">{{ language === 'mr' ? 'बुकिंग सबमिट करा' : 'Submit Booking' }} <span aria-hidden="true">→</span></button></div>
+                  @if (paymentSubmitted && !paymentMode) { <p class="payment-error">{{ language === 'mr' ? 'कृपया पेमेंट पद्धत निवडा.' : 'Please select a payment mode.' }}</p> }
+                  <div class="booking-actions"><button type="button" class="booking-back" (click)="bookingStep = 1">← {{ language === 'mr' ? 'मागे' : 'Back' }}</button><button type="button" class="booking-next" (click)="submitBooking()">{{ language === 'mr' ? 'बुकिंग सबमिट करा' : 'Submit Booking' }} <span aria-hidden="true">→</span></button></div>
                 </div>
               }
             }
@@ -329,6 +330,8 @@ export class AppComponent implements OnDestroy {
   selectedBookingPackage = '';
   bookingStep = 1;
   bookingSuccess = false;
+  detailsSubmitted = false;
+  paymentSubmitted = false;
   paymentMode: 'offline' | 'online' | '' = '';
   visitDate = '';
   adults = 1;
@@ -398,6 +401,10 @@ export class AppComponent implements OnDestroy {
     const month = String(now.getMonth() + 1).padStart(2, '0');
     const day = String(now.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
+  }
+
+  get isValidPhone(): boolean {
+    return /^[0-9]{10}$/.test(this.phone);
   }
 
   get totalGuests(): number {
@@ -543,6 +550,8 @@ export class AppComponent implements OnDestroy {
   resetBooking(): void {
     this.bookingStep = 1;
     this.bookingSuccess = false;
+    this.detailsSubmitted = false;
+    this.paymentSubmitted = false;
     this.paymentMode = '';
     this.visitDate = '';
     this.adults = 1;
@@ -569,7 +578,10 @@ export class AppComponent implements OnDestroy {
   }
 
   goToPayment(form: NgForm): void {
-    if (form.valid) this.bookingStep = 2;
+    this.detailsSubmitted = true;
+    const schoolValid = !this.isSchoolPackage || (!!this.schoolCategory && this.schoolCategoryPrice >= 0);
+    const guestsValid = this.isGeneralPackage || this.isHalfDayPackage ? this.totalGuests > 0 : this.guests > 0;
+    if (form.valid && this.visitDate && this.isValidPhone && this.fullName.trim() && schoolValid && guestsValid) this.bookingStep = 2;
   }
 
   onPaymentScreenshotChange(event: Event): void {
