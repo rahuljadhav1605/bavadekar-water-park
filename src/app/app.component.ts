@@ -105,6 +105,16 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                         <label class="booking-field"><span>{{ language === 'mr' ? 'प्रौढ *' : 'Adults *' }}</span><div class="stepper"><button type="button" (click)="changeCount('adults', -1)" [disabled]="adults < 1">−</button><input type="number" name="adults" [(ngModel)]="adults" min="1" required><button type="button" (click)="changeCount('adults', 1)">+</button></div></label>
                         <label class="booking-field"><span>{{ language === 'mr' ? 'मुले' : 'Children' }}</span><div class="stepper"><button type="button" (click)="changeCount('children', -1)" [disabled]="children < 1">−</button><input type="number" name="children" [(ngModel)]="children" min="0"><button type="button" (click)="changeCount('children', 1)">+</button></div></label>
                       </div>
+                    } @else if (isHalfDayPackage) {
+                      <div class="booking-counts">
+                        <label class="booking-field"><span>{{ language === 'mr' ? 'प्रौढ *' : 'Adults *' }}</span><div class="stepper"><button type="button" (click)="changeCount('adults', -1)" [disabled]="adults < 1">−</button><input type="number" name="adults" [(ngModel)]="adults" min="1" required><button type="button" (click)="changeCount('adults', 1)">+</button></div></label>
+                        <label class="booking-field"><span>{{ language === 'mr' ? 'मुले' : 'Children' }}</span><div class="stepper"><button type="button" (click)="changeCount('children', -1)" [disabled]="children < 1">−</button><input type="number" name="children" [(ngModel)]="children" min="0"><button type="button" (click)="changeCount('children', 1)">+</button></div></label>
+                      </div>
+                    } @else if (isSchoolPackage) {
+                      <div class="booking-school">
+                        <label class="booking-field"><span>{{ language === 'mr' ? 'किंमत वर्ग निवडा *' : 'Select Price Category *' }}</span><select name="schoolCategory" [(ngModel)]="schoolCategory" (ngModelChange)="updateSchoolCategory()" required><option value="" disabled>{{ language === 'mr' ? 'वर्ग निवडा' : 'Choose category' }}</option>@for (price of selectedBookingPackageCard?.prices || []; track price.label) { <option [value]="price.label">{{ price.label }} — ₹{{ price.amount.replace('₹', '') }}</option> }</select></label>
+                        <label class="booking-field"><span>{{ language === 'mr' ? 'एकूण विद्यार्थी / पाहुणे *' : 'Number of Students / Guests *' }}</span><div class="stepper"><button type="button" (click)="changeCount('guests', -1)" [disabled]="guests < 1">−</button><input type="number" name="guests" [(ngModel)]="guests" min="1" required><button type="button" (click)="changeCount('guests', 1)">+</button></div></label>
+                      </div>
                     } @else {
                       <label class="booking-field"><span>{{ language === 'mr' ? 'एकूण पाहुणे *' : 'Number of Guests *' }}</span><div class="stepper"><button type="button" (click)="changeCount('guests', -1)" [disabled]="guests < 1">−</button><input type="number" name="guests" [(ngModel)]="guests" min="1" required><button type="button" (click)="changeCount('guests', 1)">+</button></div></label>
                     }
@@ -127,12 +137,23 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                   </div>
 
                   @if (paymentMode === 'online') {
-                    <div class="online-payment"><div class="upi-details"><h3>{{ language === 'mr' ? 'UPI पेमेंट' : 'UPI Payment' }}</h3><p><strong>UPI ID:</strong> <code>{{ upiId }}</code></p><p class="upi-amount">₹{{ bookingTotal }}</p><a [href]="upiPaymentLink" target="_blank" rel="noopener">{{ language === 'mr' ? 'UPI App उघडा' : 'Open UPI App' }}</a></div>
-                    <label class="screenshot-upload"><span>{{ language === 'mr' ? 'पेमेंट स्क्रीनशॉट अपलोड करा *' : 'Upload Payment Screenshot *' }}</span><input type="file" accept="image/*" (change)="onPaymentScreenshotChange($event)" required><small>{{ screenshotName || (language === 'mr' ? 'JPG किंवा PNG निवडा' : 'Choose JPG or PNG') }}</small></label></div>
+                    <div class="online-payment">
+                      <div class="upi-details">
+                        <h3>{{ language === 'mr' ? 'UPI पेमेंट' : 'UPI Payment' }}</h3>
+                        <div class="upi-details__content"><img class="upi-qr" src="assets/upi-qr.svg" alt="UPI QR code"><div><p><strong>UPI ID:</strong> <code>{{ upiId }}</code></p><p class="upi-amount">₹{{ bookingTotal }}</p><a [href]="upiPaymentLink" target="_blank" rel="noopener">{{ language === 'mr' ? 'UPI App उघडा' : 'Open UPI App' }}</a></div></div>
+                      </div>
+                      <div class="screenshot-upload">
+                        <span>{{ language === 'mr' ? 'पेमेंट प्रमाण पाठवा (पर्यायी)' : 'Share Payment Proof (Optional)' }}</span>
+                        <p>{{ language === 'mr' ? 'पेमेंट झाल्यावर स्क्रीनशॉट WhatsApp वर पाठवा.' : 'After payment, send the screenshot to the following mobile number.' }}</p>
+                        <a class="whatsapp-share" [href]="whatsappPaymentLink" target="_blank" rel="noopener"><span>{{ language === 'mr' ? 'WhatsApp वर पाठवा' : 'Share on WhatsApp' }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20l.9-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.2-.5.5-.5.8-.5h.4c.2 0 .4 0 .5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.3.4-.1.7.5 1 1.3 1.8 2.3 2.3.3.2.5.1.7-.1l.7-.8c.2-.2.4-.3.7-.1l1.7.8c.3.1.5.3.5.5 0 .3-.1 1-.5 1.4-.4.4-1 .7-1.7.7-.8 0-2.1-.4-3.8-1.5-1.4-.9-2.5-2.1-3.2-3.4-.8-1.4-.8-2.6-.4-3.3Z"/></svg><b>9876543210</b></a>
+                        <label class="screen-upload-link">{{ language === 'mr' ? 'किंवा स्क्रीनशॉट संलग्न करा' : 'Or attach a screenshot' }}<input type="file" accept="image/*" (change)="onPaymentScreenshotChange($event)"></label>
+                        @if (screenshotName) { <small>{{ screenshotName }}</small> }
+                      </div>
+                    </div>
                   }
 
                   <aside class="booking-summary"><div><h3>{{ language === 'mr' ? 'बुकिंग सारांश' : 'Booking Summary' }}</h3><p><span>{{ language === 'mr' ? 'एकूण पाहुणे' : 'Total Guests' }}</span><strong>{{ totalGuests }}</strong></p><p><span>{{ language === 'mr' ? 'भेटीची तारीख' : 'Visit Date' }}</span><strong>{{ visitDate }}</strong></p><p><span>{{ language === 'mr' ? 'पॅकेज' : 'Package' }}</span><strong>{{ selectedBookingPackage }}</strong></p></div><div class="booking-total"><small>{{ language === 'mr' ? 'एकूण रक्कम' : 'Total Amount' }}</small><strong>₹{{ bookingTotal }}</strong><span>{{ language === 'mr' ? 'सर्व समाविष्ट' : 'All inclusive' }}</span></div></aside>
-                  <div class="booking-actions"><button type="button" class="booking-back" (click)="bookingStep = 1">← {{ language === 'mr' ? 'मागे' : 'Back' }}</button><button type="button" class="booking-next" [disabled]="paymentMode === 'online' && !paymentScreenshot" (click)="submitBooking()">{{ language === 'mr' ? 'बुकिंग सबमिट करा' : 'Submit Booking' }} <span aria-hidden="true">→</span></button></div>
+                  <div class="booking-actions"><button type="button" class="booking-back" (click)="bookingStep = 1">← {{ language === 'mr' ? 'मागे' : 'Back' }}</button><button type="button" class="booking-next" [disabled]="!paymentMode" (click)="submitBooking()">{{ language === 'mr' ? 'बुकिंग सबमिट करा' : 'Submit Booking' }} <span aria-hidden="true">→</span></button></div>
                 </div>
               }
             }
@@ -308,6 +329,8 @@ export class AppComponent implements OnDestroy {
   adults = 1;
   children = 0;
   guests = 1;
+  schoolCategory = '';
+  schoolCategoryPrice = 0;
   fullName = '';
   phone = '';
   email = '';
@@ -349,6 +372,14 @@ export class AppComponent implements OnDestroy {
     return /GENERAL|सामान्य/.test(this.selectedBookingPackage);
   }
 
+  get isHalfDayPackage(): boolean {
+    return /HALF DAY|अर्ध-दिवस/.test(this.selectedBookingPackage);
+  }
+
+  get isSchoolPackage(): boolean {
+    return /SCHOOL TRIP|स्कूल ट्रिप/.test(this.selectedBookingPackage);
+  }
+
   get minimumVisitDate(): string {
     const now = new Date();
     const year = now.getFullYear();
@@ -358,7 +389,8 @@ export class AppComponent implements OnDestroy {
   }
 
   get totalGuests(): number {
-    return this.isGeneralPackage ? this.adults + this.children : this.guests;
+    if (this.isGeneralPackage || this.isHalfDayPackage) return this.adults + this.children;
+    return this.guests;
   }
 
   get selectedPackagePriceLabel(): string {
@@ -368,13 +400,19 @@ export class AppComponent implements OnDestroy {
 
   get bookingTotal(): number {
     if (this.isGeneralPackage) return (this.adults * 1000) + (this.children * 600);
-    if (/HALF DAY|अर्ध-दिवस/.test(this.selectedBookingPackage)) return this.guests * 500;
+    if (this.isHalfDayPackage) return (this.adults * 500) + (this.children * 400);
+    if (this.isSchoolPackage) return this.guests * this.schoolCategoryPrice;
     return this.guests * 550;
   }
 
   get upiPaymentLink(): string {
     const data = `upi://pay?pa=${encodeURIComponent(this.upiId)}&pn=${encodeURIComponent('Bavadekar Water Park')}&am=${this.bookingTotal}&cu=INR`;
     return data;
+  }
+
+  get whatsappPaymentLink(): string {
+    const message = `Payment screenshot for ${this.selectedBookingPackage}\nName: ${this.fullName}\nMobile: ${this.phone}\nVisit Date: ${this.visitDate}\nAmount: ₹${this.bookingTotal}`;
+    return `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
   }
 
   get copy(): SiteTranslation {
@@ -498,11 +536,18 @@ export class AppComponent implements OnDestroy {
     this.adults = 1;
     this.children = 0;
     this.guests = 1;
+    this.schoolCategory = '';
+    this.schoolCategoryPrice = 0;
     this.fullName = '';
     this.phone = '';
     this.email = '';
     this.paymentScreenshot = null;
     this.screenshotName = '';
+  }
+
+  updateSchoolCategory(): void {
+    const selected = this.selectedBookingPackageCard?.prices?.find((price) => price.label === this.schoolCategory);
+    this.schoolCategoryPrice = selected ? Number(selected.amount.replace(/[^0-9]/g, '')) : 0;
   }
 
   changeCount(field: 'adults' | 'children' | 'guests', change: number): void {
@@ -523,15 +568,15 @@ export class AppComponent implements OnDestroy {
   }
 
   async submitBooking(): Promise<void> {
-    if (this.paymentMode === 'online' && !this.paymentScreenshot) return;
 
     const booking = {
       id: `BWP-${Date.now().toString().slice(-8)}`,
       packageName: this.selectedBookingPackage,
       visitDate: this.visitDate,
       adults: this.isGeneralPackage ? this.adults : 0,
-      children: this.isGeneralPackage ? this.children : 0,
+      children: (this.isGeneralPackage || this.isHalfDayPackage) ? this.children : 0,
       guests: this.totalGuests,
+      schoolCategory: this.isSchoolPackage ? this.schoolCategory : '',
       fullName: this.fullName,
       phone: this.phone,
       email: this.email,
