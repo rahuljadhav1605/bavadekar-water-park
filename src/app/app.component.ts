@@ -48,7 +48,7 @@ import { Language, PageKey, SiteTranslation, translations } from './translations
             <p class="hero__eyebrow"><span class="wave-mark" aria-hidden="true">≋</span> {{ copy.heroLabel }}</p>
             <h1 id="hero-title">{{ slides[activeSlide].title }}<br><em>{{ slides[activeSlide].highlight }}</em></h1>
             <p class="hero__intro">{{ slides[activeSlide].description }}</p>
-            <button class="explore-button" type="button" (click)="openPage('rides', $event, menuDialog)">{{ copy.explorePark }} <span aria-hidden="true">⟶</span></button>
+            <button class="explore-button" type="button" (click)="openPage('tickets', $event, menuDialog)">{{ copy.explorePark }} <span aria-hidden="true">⟶</span></button>
           </div>
           <div class="hero__controls" [attr.aria-label]="copy.carouselControls">
             <button type="button" class="hero__arrow" (click)="previousSlide()" [attr.aria-label]="copy.previousSlide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
