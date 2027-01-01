@@ -1,7 +1,9 @@
 import { DOCUMENT } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Component, HostListener, OnDestroy, inject } from '@angular/core';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { Language, ParkCard, PageKey, SiteTranslation, translations } from './translations';
+import { environment } from './environment';
 
 @Component({
   selector: 'app-root',
@@ -86,6 +88,7 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                 <span aria-hidden="true">✓</span>
                 <h2>{{ language === 'mr' ? 'बुकिंग मिळाली!' : 'Booking received!' }}</h2>
                 <p>{{ language === 'mr' ? 'तुमची बुकिंग तपासली जाईल आणि WhatsApp/फोनवर माहिती दिली जाईल.' : 'Your booking has been recorded and will be confirmed by WhatsApp or phone.' }}</p>
+                <div class="booking-confirmation-id"><span>{{ language === 'mr' ? 'बुकिंग आयडी' : 'Booking ID' }}</span><strong>{{ confirmedBookingId }}</strong></div>
                 <button type="button" (click)="resetBooking()">{{ language === 'mr' ? 'नवीन बुकिंग' : 'Make another booking' }}</button>
               </div>
             } @else {
@@ -153,6 +156,7 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                   }
 
                   <aside class="booking-summary"><div><h3>{{ language === 'mr' ? 'बुकिंग सारांश' : 'Booking Summary' }}</h3><p><span>{{ language === 'mr' ? 'एकूण पाहुणे' : 'Total Guests' }}</span><strong>{{ totalGuests }}</strong></p><p><span>{{ language === 'mr' ? 'भेटीची तारीख' : 'Visit Date' }}</span><strong>{{ visitDate }}</strong></p><p><span>{{ language === 'mr' ? 'पॅकेज' : 'Package' }}</span><strong>{{ selectedBookingPackage }}</strong></p></div><div class="booking-total"><small>{{ language === 'mr' ? 'एकूण रक्कम' : 'Total Amount' }}</small><strong>₹{{ bookingTotal }}</strong><span>{{ language === 'mr' ? 'सर्व समाविष्ट' : 'All inclusive' }}</span></div></aside>
+                  @if (bookingSubmitError) { <p class="payment-error">{{ bookingSubmitError }}</p> }
                   @if (paymentSubmitted && !paymentMode) { <p class="payment-error">{{ language === 'mr' ? 'कृपया पेमेंट पद्धत निवडा.' : 'Please select a payment mode.' }}</p> }
                   <div class="booking-actions"><button type="button" class="booking-back" (click)="bookingStep = 1">← {{ language === 'mr' ? 'मागे' : 'Back' }}</button><button type="button" class="booking-next" (click)="submitBooking()">{{ language === 'mr' ? 'बुकिंग सबमिट करा' : 'Submit Booking' }} <span aria-hidden="true">→</span></button></div>
                 </div>
@@ -324,12 +328,15 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
 })
 export class AppComponent implements OnDestroy {
   private readonly document = inject(DOCUMENT);
+  private readonly supabase: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseAnonKey);
   menuOpen = false;
   packageDialogOpen = false;
   selectedPackage: ParkCard | null = null;
   selectedBookingPackage = '';
   bookingStep = 1;
   bookingSuccess = false;
+  bookingSubmitError = '';
+  confirmedBookingId = '';
   detailsSubmitted = false;
   paymentSubmitted = false;
   paymentMode: 'offline' | 'online' | '' = '';
@@ -550,6 +557,8 @@ export class AppComponent implements OnDestroy {
   resetBooking(): void {
     this.bookingStep = 1;
     this.bookingSuccess = false;
+    this.bookingSubmitError = '';
+    this.confirmedBookingId = '';
     this.detailsSubmitted = false;
     this.paymentSubmitted = false;
     this.paymentMode = '';
@@ -611,12 +620,44 @@ export class AppComponent implements OnDestroy {
       createdAt: new Date().toISOString(),
     };
 
-    try {
-      const stored = JSON.parse(localStorage.getItem('bavadekar-bookings') || '[]') as typeof booking[];
-      stored.push(booking);
-      localStorage.setItem('bavadekar-bookings', JSON.stringify(stored));
-    } catch {
-      // The success state still confirms the form submission attempt in the current browser session.
+    let paymentScreenshotUrl: string | null = null;
+    if (this.paymentMode === 'online' && this.paymentScreenshot) {
+      const extension = this.paymentScreenshot.name.split('.').pop()?.toLowerCase() || 'jpg';
+      const proofPath = `${booking.id}.${extension}`;
+      const { data: uploadData, error: uploadError } = await this.supabase.storage
+        .from('payment-proofs')
+        .upload(proofPath, this.paymentScreenshot, { contentType: this.paymentScreenshot.type, upsert: false });
+      if (!uploadError && uploadData) {
+        const { data: publicUrl } = this.supabase.storage.from('payment-proofs').getPublicUrl(uploadData.path);
+        paymentScreenshotUrl = publicUrl.publicUrl;
+      }
+    }
+
+    const { error: insertError } = await this.supabase.from('bookings').insert({
+      booking_id: booking.id,
+      package_name: booking.packageName,
+      visit_date: booking.visitDate,
+      full_name: booking.fullName,
+      phone: booking.phone,
+      email: booking.email || null,
+      guests: booking.guests,
+      adults: booking.adults,
+      children: booking.children,
+      school_category: booking.schoolCategory || null,
+      payment_mode: booking.paymentMode,
+      payment_status: 'pending',
+      payment_screenshot_url: paymentScreenshotUrl,
+      total_amount: booking.totalAmount,
+      status: 'pending',
+    });
+
+    if (insertError) {
+      console.error(insertError);
+      this.bookingSuccess = false;
+      this.bookingSubmitError = this.language === 'mr'
+        ? 'बुकिंग जतन करता आली नाही. कृपया पुन्हा प्रयत्न करा.'
+        : 'Could not save the booking. Please try again.';
+      return;
     }
 
     if (this.paymentMode === 'online' && this.paymentScreenshot) {
@@ -628,6 +669,7 @@ export class AppComponent implements OnDestroy {
       }
     }
 
+    this.confirmedBookingId = booking.id;
     this.bookingSuccess = true;
   }
 
