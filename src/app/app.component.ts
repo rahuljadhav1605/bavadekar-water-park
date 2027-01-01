@@ -349,7 +349,7 @@ export class AppComponent implements OnDestroy {
   private autoplayTimer?: ReturnType<typeof setInterval>;
 
   readonly googleMapsLink = 'https://maps.app.goo.gl/eUtdWRs5X8rzRKmt6';
-  readonly whatsappNumber = '99608009949';
+  readonly whatsappNumber = '9960809949';
   get whatsappChatLink(): string {
     const message = this.language === 'mr'
       ? 'नमस्कार! मला बावडेकर वॉटर पार्क विषयी माहिती हवी आहे.'
