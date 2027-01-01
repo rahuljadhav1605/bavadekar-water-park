@@ -140,12 +140,12 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
                     <div class="online-payment">
                       <div class="upi-details">
                         <h3>{{ language === 'mr' ? 'UPI पेमेंट' : 'UPI Payment' }}</h3>
-                        <div class="upi-details__content"><img class="upi-qr" src="assets/upi-qr.svg" alt="UPI QR code"><div><p><strong>UPI ID:</strong> <code>{{ upiId }}</code></p><p class="upi-amount">₹{{ bookingTotal }}</p><a [href]="upiPaymentLink" target="_blank" rel="noopener">{{ language === 'mr' ? 'UPI App उघडा' : 'Open UPI App' }}</a></div></div>
+                        <div class="upi-details__content"><div><p><strong>UPI ID:</strong> <code>{{ upiId }}</code></p><p class="upi-amount">₹{{ bookingTotal }}</p><a [href]="upiPaymentLink" target="_blank" rel="noopener">{{ language === 'mr' ? 'UPI App उघडा' : 'Open UPI App' }}</a></div><img class="upi-qr" src="assets/upi_qr_code.png" alt="UPI QR code"></div>
                       </div>
                       <div class="screenshot-upload">
                         <span>{{ language === 'mr' ? 'पेमेंट प्रमाण पाठवा (पर्यायी)' : 'Share Payment Proof (Optional)' }}</span>
                         <p>{{ language === 'mr' ? 'पेमेंट झाल्यावर स्क्रीनशॉट WhatsApp वर पाठवा.' : 'After payment, send the screenshot to the following mobile number.' }}</p>
-                        <a class="whatsapp-share" [href]="whatsappPaymentLink" target="_blank" rel="noopener"><span>{{ language === 'mr' ? 'WhatsApp वर पाठवा' : 'Share on WhatsApp' }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20l.9-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.2-.5.5-.5.8-.5h.4c.2 0 .4 0 .5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.3.4-.1.7.5 1 1.3 1.8 2.3 2.3.3.2.5.1.7-.1l.7-.8c.2-.2.4-.3.7-.1l1.7.8c.3.1.5.3.5.5 0 .3-.1 1-.5 1.4-.4.4-1 .7-1.7.7-.8 0-2.1-.4-3.8-1.5-1.4-.9-2.5-2.1-3.2-3.4-.8-1.4-.8-2.6-.4-3.3Z"/></svg><b>9876543210</b></a>
+                        <a class="whatsapp-share" [href]="whatsappPaymentLink" target="_blank" rel="noopener"><span>{{ language === 'mr' ? 'WhatsApp वर पाठवा' : 'Share on WhatsApp' }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20l.9-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.2-.5.5-.5.8-.5h.4c.2 0 .4 0 .5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.3.4-.1.7.5 1 1.3 1.8 2.3 2.3.3.2.5.1.7-.1l.7-.8c.2-.2.4-.3.7-.1l1.7.8c.3.1.5.3.5.5 0 .3-.1 1-.5 1.4-.4.4-1 .7-1.7.7-.8 0-2.1-.4-3.8-1.5-1.4-.9-2.5-2.1-3.2-3.4-.8-1.4-.8-2.6-.4-3.3Z"/></svg><b>{{ whatsappNumber }}</b></a>
                         <label class="screen-upload-link">{{ language === 'mr' ? 'किंवा स्क्रीनशॉट संलग्न करा' : 'Or attach a screenshot' }}<input type="file" accept="image/*" (change)="onPaymentScreenshotChange($event)"></label>
                         @if (screenshotName) { <small>{{ screenshotName }}</small> }
                       </div>
@@ -309,6 +309,11 @@ import { Language, ParkCard, PageKey, SiteTranslation, translations } from './tr
       }
     </main>
 
+    <a class="chat-whatsapp" [href]="whatsappChatLink" target="_blank" rel="noopener noreferrer" [attr.aria-label]="language === 'mr' ? 'WhatsApp वर आमच्याशी बोला' : 'Chat with us on WhatsApp'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20l.9-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 7.8c.2-.5.5-.5.8-.5h.4c.2 0 .4 0 .5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.3.4-.1.7.5 1 1.3 1.8 2.3 2.3.3.2.5.1.7-.1l.7-.8c.2-.2.4-.3.7-.1l1.7.8c.3.1.5.3.5.5 0 .3-.1 1-.5 1.4-.4.4-1 .7-1.7.7-.8 0-2.1-.4-3.8-1.5-1.4-.9-2.5-2.1-3.2-3.4-.8-1.4-.8-2.6-.4-3.3Z"/></svg>
+      <span>{{ language === 'mr' ? 'WhatsApp वर बोला' : 'Chat with Us' }}</span>
+    </a>
+
     <footer class="site-footer">
       <a class="brand brand--footer" href="#home" (click)="goHome($event, menuDialog)" [attr.aria-label]="copy.homeAria"><img class="brand__logo" src="assets/WaterPArk%20LOgo.png" [alt]="copy.logoAlt"></a>
       <p>{{ copy.footerTagline }}</p><span>{{ copy.footerCopyright }}</span>
@@ -344,6 +349,13 @@ export class AppComponent implements OnDestroy {
   private autoplayTimer?: ReturnType<typeof setInterval>;
 
   readonly googleMapsLink = 'https://maps.app.goo.gl/eUtdWRs5X8rzRKmt6';
+  readonly whatsappNumber = '99608009949';
+  get whatsappChatLink(): string {
+    const message = this.language === 'mr'
+      ? 'नमस्कार! मला बावडेकर वॉटर पार्क विषयी माहिती हवी आहे.'
+      : 'Hello! I would like information about Bavadekar Water Park.';
+    return `https://wa.me/91${this.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  }
   readonly featureLinks = ['#rides', '#tickets', '#visit'];
   readonly featurePages: PageKey[] = ['rides', 'tickets', 'timings'];
   readonly featureIcons = ['〰', '✳', '☀'];
@@ -412,7 +424,7 @@ export class AppComponent implements OnDestroy {
 
   get whatsappPaymentLink(): string {
     const message = `Payment screenshot for ${this.selectedBookingPackage}\nName: ${this.fullName}\nMobile: ${this.phone}\nVisit Date: ${this.visitDate}\nAmount: ₹${this.bookingTotal}`;
-    return `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/91${this.whatsappNumber}?text=${encodeURIComponent(message)}`;
   }
 
   get copy(): SiteTranslation {
@@ -600,7 +612,7 @@ export class AppComponent implements OnDestroy {
       if (navigator.share && navigator.canShare?.({ files: [this.paymentScreenshot] })) {
         try { await navigator.share({ text: message, files: [this.paymentScreenshot] }); } catch { /* User cancelled sharing. */ }
       } else {
-        window.open(`https://wa.me/919021553797?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        window.open(`https://wa.me/91${this.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
       }
     }
 
